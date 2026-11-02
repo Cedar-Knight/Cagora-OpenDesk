@@ -36,4 +36,8 @@ Review the tracked manifest and secret findings, perform appropriate packaging/b
 
 `assets/presentation/Cagora_finalpresentation.mp4`: 1433772654 bytes, SHA256 `e078c13145e8d61740faeb0964ffee9bfda0ce5793a6c7b3601cfcf6caa1865b`. Retained unchanged locally and excluded from Git. The presentation PPT is included; duplicate `archive/` material remains local.
 
-Markmap verification in this task is source-only; remote SHA verification follows upload.
+Markmap verification in this task is source-only; initial source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c` was uploaded and verified against remote main.
+
+## Publication outcome
+
+Task `20261102-github-sync`: PASS for source synchronization. Repository: https://github.com/Cedar-Knight/Cagora-OpenDesk. Source commit `21ffa69198ba948fa728d1098e245a0ed952407c` equals the remote main SHA read back through Git. The closeout documentation is an ordinary follow-up commit; final synchronization is checked again after that push. Learning remains not_assessed.

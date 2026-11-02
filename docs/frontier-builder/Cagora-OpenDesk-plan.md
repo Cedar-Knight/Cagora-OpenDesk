@@ -10,7 +10,7 @@ markmap:
 - Original production database and original OpenDesk design assets not recovered.
 - Guided learning evidence does not establish independent mastery.
 
-## Source publication [In progress · 2026-11-02]
+## Source publication [Verified · 2026-11-02]
 - Review current frontend/backend, context and exclusions.
 - Build frontend and package backend; report limits of database-dependent tests.
 - Publish a private repository and compare local/remote commit hashes.
@@ -39,3 +39,5 @@ markmap:
 - Stop affected publication on secrets, remote conflicts or failed acceptance; retain local originals.
 - Product, runtime and learning acceptance remain separate.
 - Plan readiness requires user review; this task checks Markdown source only.
+
+Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Cagora-OpenDesk, source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.

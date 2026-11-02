@@ -137,3 +137,5 @@ Still not retrieved: original OpenDesk portfolio/design files, cloud code output
 ## Source publication — 2026-11-02
 
 Task `20261102-github-sync`: current Cagora code and OpenDesk context prepared as one private repository. [Publication evidence](github-sync-2026-11-02.md) records exclusions, checks and shared-source hashes. O0 integration is not completed by uploading this snapshot.
+
+Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Cagora-OpenDesk, source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.

@@ -1,0 +1,32 @@
+{
+  "task_id": "20261102-github-sync",
+  "project_status": "pass",
+  "artifacts": [
+    {
+      "path": "docs/frontier-builder/Cagora-OpenDesk-plan.md",
+      "sha256": "a38b408b7b128fdbf501c079c074329073ac4ea99fcee4e768e90b162676811d"
+    },
+    {
+      "path": "docs/frontier-builder/CONTEXT.md",
+      "sha256": "01e814e8edbbca58fa26e8337f4205990e898598e4b35d94d5d4f083db32badf"
+    },
+    {
+      "path": "docs/frontier-builder/github-sync-2026-11-02.md",
+      "sha256": "b88d30837de199503b97a59c0dd5e2883481fa4c67ac5099cbbdea055114ca2d"
+    },
+    {
+      "path": "docs/frontier-builder/github-sync-2026-11-02.remote.json",
+      "sha256": "6379507dd392df0b4e2826029cf29f931ef0918d8f3ded73a8c9a4869d383825"
+    }
+  ],
+  "checks": [
+    {
+      "path": "docs/frontier-builder/github-sync-2026-11-02.check.json",
+      "sha256": "3dcee130f6e789ae6e484d192cabbfc777bb3ce5c7fa3d07b8ac0f99b833723d"
+    }
+  ],
+  "temporary_artifacts": {
+    "status": "none_created",
+    "basis": "No temporary runtime, disposable clone or database was created; existing ignored frontend/dist and backend/target hold rebuildable artifacts."
+  }
+}
