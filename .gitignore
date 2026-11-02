@@ -1,0 +1,25 @@
+# Generated dependencies and build outputs
+**/node_modules/
+frontend/dist/
+backend/target/
+*.log
+.runtime/
+
+# Local IDE state
+**/.idea/
+*.iml
+.DS_Store
+
+# Publication exclusions (20261102-github-sync)
+/archive/
+desktop.ini
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+/assets/presentation/*.mp4
+**/__pycache__/
+*.py[cod]

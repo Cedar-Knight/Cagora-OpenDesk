@@ -1,0 +1,487 @@
+{
+  "project": "Cagora-fv",
+  "tracked_files": 95,
+  "total_bytes": 24555244,
+  "json_parsed": 4,
+  "python_syntax_parsed": 0,
+  "historical_syntax_limitations": [],
+  "secret_scan_scope": "Common token/private-key signatures and exact existing Cagora database passwords; not an exhaustive security audit",
+  "findings": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 351,
+      "sha256": "ca5a8b430771aa6e47842b34e891d5fe98acb6d035d5a840563d46f6273c9ed9"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 774,
+      "sha256": "fb1b73b41a70ed350fe44498a9e0b419e5e206efe11a35f4bbe64615c106271a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3892,
+      "sha256": "9566e11d271954f2fed8e60db2ba39414e3ad47d5bdf3cf91bb5b17209bd6a08"
+    },
+    {
+      "path": "assets/presentation/Cagora.pptx",
+      "bytes": 24202606,
+      "sha256": "6b0b6b75b25456bacc3ecd2279967492a6276dd13d13e4efbc675fd1b32f7e02"
+    },
+    {
+      "path": "backend/.gitattributes",
+      "bytes": 38,
+      "sha256": "5775a77ad2f6d12dde053a3fb0cca4309189163f0888f4e7e984cd0ab327028b"
+    },
+    {
+      "path": "backend/.gitignore",
+      "bytes": 395,
+      "sha256": "c30fae20ab37a0355836267e19149e383e0a73a9bebb032bed13c0845f7ca0a6"
+    },
+    {
+      "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+      "bytes": 951,
+      "sha256": "90da0b8373999aed95eb5626f3bf7afa54aa9268db0bae81b0f0bebf1db0a13c"
+    },
+    {
+      "path": "backend/mvnw",
+      "bytes": 10665,
+      "sha256": "7e6e5d26712efd78140f2f63dafe8d17028f6c5c97ac1f746a043110b7a1d9ad"
+    },
+    {
+      "path": "backend/mvnw.cmd",
+      "bytes": 6912,
+      "sha256": "1ea18e87640c404d8602406b639eaa3e33def63f064fd8a8099aa52d173076a6"
+    },
+    {
+      "path": "backend/pom.xml",
+      "bytes": 3515,
+      "sha256": "14f3c6579500df63a60f8dd75325cb93500b171a652399c3a5f381c8b49283fd"
+    },
+    {
+      "path": "backend/scripts/f0-login-schema.sql",
+      "bytes": 4121,
+      "sha256": "7a087002ece73377b58ce8e9def7384896f570f5635ddd372954854e98d0d0d7"
+    },
+    {
+      "path": "backend/scripts/run-f0-backend.ps1",
+      "bytes": 642,
+      "sha256": "204d8476b20136612e78742296d1afd87136996f10d487bfd57cb0e762582115"
+    },
+    {
+      "path": "backend/scripts/start-f0-apps.ps1",
+      "bytes": 3807,
+      "sha256": "2635844dceacfcb5ba5b0a24f6d7936fe2d2ebfa06a8c85dc7e06a1b632c7a72"
+    },
+    {
+      "path": "backend/scripts/start-f0-db.ps1",
+      "bytes": 5647,
+      "sha256": "d35fcb028032e3189847881a56228847971298633432743c9ebf0aeccbc9e1ab"
+    },
+    {
+      "path": "backend/scripts/test-f0.ps1",
+      "bytes": 585,
+      "sha256": "5c160619b70f95452b8ef520a3dba82b527985c3ff4a930a17533fe17c670299"
+    },
+    {
+      "path": "backend/src/main/java/com/CagoraBackEndApplication.java",
+      "bytes": 394,
+      "sha256": "8f244eed9a7f799bb14ccc8686c06153adbb92be04eff96b38c8fc0a6304ee72"
+    },
+    {
+      "path": "backend/src/main/java/com/api/ApiException.java",
+      "bytes": 251,
+      "sha256": "de1da67fd5e74bacc74e98c19e8aca844d073e663399824023bacffa604d58e4"
+    },
+    {
+      "path": "backend/src/main/java/com/api/ApiExceptionHandler.java",
+      "bytes": 1799,
+      "sha256": "08a2abea05e32ef4718b1056a294b5cbabf5012241321ed64fef42f99bea9cbc"
+    },
+    {
+      "path": "backend/src/main/java/com/api/Inputs.java",
+      "bytes": 471,
+      "sha256": "18e4b8fd23488f976c6918cbe447339fae4617008fa19a62f5939aa87c1d59ba"
+    },
+    {
+      "path": "backend/src/main/java/com/auth/PasswordHash.java",
+      "bytes": 2152,
+      "sha256": "a72c4f490273425718799a38bf1f1a7c4c2a6b44e93a22a6adc86a18b15d0a28"
+    },
+    {
+      "path": "backend/src/main/java/com/auth/SessionAuth.java",
+      "bytes": 839,
+      "sha256": "df77f867d8a748ebff0f4925df58353f3ce6f4c7ec5aa81866b74283e395904f"
+    },
+    {
+      "path": "backend/src/main/java/com/config/CorsConfig.java",
+      "bytes": 1902,
+      "sha256": "3af8239ca1d523ab8587fc4265b74d41b46162456b7649b9e172187d40cdfd4f"
+    },
+    {
+      "path": "backend/src/main/java/com/controller/CommentController.java",
+      "bytes": 836,
+      "sha256": "bf5ae16b7523362da1b8281d7d275cf4b02faef950eacd3ea75b3bf63100e5fc"
+    },
+    {
+      "path": "backend/src/main/java/com/controller/CommodityController.java",
+      "bytes": 1756,
+      "sha256": "6af29640afbda2ea66671eb4f12ca898050a4ec09ce0d539110167c7b2e6e73f"
+    },
+    {
+      "path": "backend/src/main/java/com/controller/PostController.java",
+      "bytes": 1633,
+      "sha256": "9c2ffe23b0494239d171129a6b818872147d4d85126d1386dee471c52e111286"
+    },
+    {
+      "path": "backend/src/main/java/com/controller/UserController.java",
+      "bytes": 2340,
+      "sha256": "1250ced7534c30e979d58a86c8891fa913c1f8d6a70bf2d8922a37985aa3ba0e"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Comments.java",
+      "bytes": 407,
+      "sha256": "02c5ad4432aba025619ddd061842507b1c265b0a63033493cc5ff381cd0369f0"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Commodities.java",
+      "bytes": 467,
+      "sha256": "5fc986447ba217d3868a8929dbd25e89d0f228aa7902a0e3f68d22cf47062f45"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Posts.java",
+      "bytes": 396,
+      "sha256": "86531a5382ad4e3af254df8c33d51feda792ac4d638c363da67a17beb8350e40"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Result.java",
+      "bytes": 1461,
+      "sha256": "4ec9aef0e0a1173a899925eea490d599c77eccc96bbc2959d587d9c1142123c0"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Shoppingtrolley.java",
+      "bytes": 58,
+      "sha256": "3f22c5070998e6ec37b014dc88b0867b76f78f151ee075c1a9116ba06a67eae5"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Users.java",
+      "bytes": 655,
+      "sha256": "eb59fb646616bcc5f9f0c1da74036aba2be6b0fcc843764411c6eada82f2110b"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Userscommodities.java",
+      "bytes": 368,
+      "sha256": "f70f62d9c2adbc9380686dd99287005a8cfffff43e65290a1c8621f2a4a373c1"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/Usersposts.java",
+      "bytes": 53,
+      "sha256": "4b4239f3bbd180fa8d6bd9bb699143ce87dce2a07fd7ed3ac520ebd0aadf058a"
+    },
+    {
+      "path": "backend/src/main/java/com/entity/usersshoppingtrolley.java",
+      "bytes": 63,
+      "sha256": "80ec7b551876cfe60e30eb1ebf2090b06f4f9726182590e2206f5545e6c73489"
+    },
+    {
+      "path": "backend/src/main/java/com/mapper/CommentMapper.java",
+      "bytes": 1251,
+      "sha256": "d5570332cfcd5822cb7eb326a88d222b439369efc07f2f3f388e65ffd2efcca7"
+    },
+    {
+      "path": "backend/src/main/java/com/mapper/CommodityMapper.java",
+      "bytes": 1951,
+      "sha256": "e5e658dbf89424713d0a7c71b66773de3e1127b1a10f35d6bae877a0a34ab8a9"
+    },
+    {
+      "path": "backend/src/main/java/com/mapper/PostMapper.java",
+      "bytes": 1215,
+      "sha256": "2ba192bbb08e806676f368ad8f9f27926ce96f113a0d1e91c430ecd79c91d6c4"
+    },
+    {
+      "path": "backend/src/main/java/com/mapper/UserMapper.java",
+      "bytes": 1552,
+      "sha256": "b81479090fded88646a1f842c4d730b19f47530538ad5f27ec913bb1d905417a"
+    },
+    {
+      "path": "backend/src/main/java/com/service/CommentService.java",
+      "bytes": 303,
+      "sha256": "38643fe05a088d100e3e5344b1d5c8c6154dcabd4b922732daba2ccdcc3f3d3f"
+    },
+    {
+      "path": "backend/src/main/java/com/service/CommodityService.java",
+      "bytes": 371,
+      "sha256": "33515d118eeec71b725d4d25c688a3d500d4fa525010c17804584f0112d88384"
+    },
+    {
+      "path": "backend/src/main/java/com/service/PostService.java",
+      "bytes": 308,
+      "sha256": "a1249d893522959390195b5d695dc86506f9edf536169ee3ae0c7cd221b22684"
+    },
+    {
+      "path": "backend/src/main/java/com/service/UserService.java",
+      "bytes": 236,
+      "sha256": "fa94ae319bbc012f7a443b9d7dab88d08fe2d5eb309afeb9c3bd2876e58a678b"
+    },
+    {
+      "path": "backend/src/main/java/com/service/impl/CommentServiceImpl.java",
+      "bytes": 2517,
+      "sha256": "451940b1be7d92a8503541554df583f8e9e6b1db3d67e843772ca9e89f25a4db"
+    },
+    {
+      "path": "backend/src/main/java/com/service/impl/CommodityServiceImpl.java",
+      "bytes": 4101,
+      "sha256": "cf42e695efb1b705a75681b6bea113d7167cf7ea86b39567979ffa6998df16d6"
+    },
+    {
+      "path": "backend/src/main/java/com/service/impl/PostServiceImpl.java",
+      "bytes": 1847,
+      "sha256": "167ac4b4ca5c6b2a5dbaf4ba5078721de416b49ef57df06a635fe2c169f28b6c"
+    },
+    {
+      "path": "backend/src/main/java/com/service/impl/UserServiceImpl.java",
+      "bytes": 3910,
+      "sha256": "78e804fdeed1d6824bc5169cd6e06df57c007cc4ba1995fc1509e344e3823e3a"
+    },
+    {
+      "path": "backend/src/main/resources/application-f0.properties",
+      "bytes": 318,
+      "sha256": "0b85ee3782c11857051687e62e95eaf766ccde3c4fdd286046f25d5d0a26ffd5"
+    },
+    {
+      "path": "backend/src/main/resources/application.properties",
+      "bytes": 535,
+      "sha256": "9ac3637dd0379a3c944eed2fdf88d2a4a5748461bba58c875716ce4a16be4d07"
+    },
+    {
+      "path": "backend/src/test/java/com/Cagora/java_connection/JavaConnectionApplicationTests.java",
+      "bytes": 392,
+      "sha256": "a8e7b730cb59a53f8102cedfb759362051e256fe971bfb8395b0ed7dc824b3f3"
+    },
+    {
+      "path": "backend/src/test/java/com/CagoraApiIntegrationTests.java",
+      "bytes": 25179,
+      "sha256": "8c6878c38cc66575248948db57257223f0aea6ea83f4c8afe8d1675bdbf86977"
+    },
+    {
+      "path": "docs/api/backend.zh-CN.md",
+      "bytes": 5910,
+      "sha256": "77b806342004a474034a8d5272727be2381677fe873c4fb616591ff68856b6e5"
+    },
+    {
+      "path": "docs/api/current.md",
+      "bytes": 3337,
+      "sha256": "287065b6202fa03b069ed19dae349de7dd3a69664eb280c03fd8948e28a8d62a"
+    },
+    {
+      "path": "docs/api/frontend.en.md",
+      "bytes": 6302,
+      "sha256": "ce83fd90845e13465220f9f3f4366afcbe615cc6222461b7a5a0ce64c4a12ad4"
+    },
+    {
+      "path": "docs/api/frontend.zh-CN.md",
+      "bytes": 5575,
+      "sha256": "2bde58a27a5a493b35978905aafed1f131af0d6cebbbee48675e0ff89ccd9997"
+    },
+    {
+      "path": "docs/frontier-builder/CONTEXT.md",
+      "bytes": 15170,
+      "sha256": "0d21993e131cff30aede02a7ae803aaade009b902a1153bbee413474408016e0"
+    },
+    {
+      "path": "docs/frontier-builder/Cagora-OpenDesk-plan.md",
+      "bytes": 2256,
+      "sha256": "c333768b64367d0331be4692b2194406d251d61b5c1908f9a732a01ae271c581"
+    },
+    {
+      "path": "docs/frontier-builder/F0-login-check.md",
+      "bytes": 4892,
+      "sha256": "43180cc4f449488181ec1ba3d0e53a817b7c5e07e81f6c9e9ae7bcd7e37a66be"
+    },
+    {
+      "path": "docs/frontier-builder/F0-ownership-check.md",
+      "bytes": 11817,
+      "sha256": "fa8968133c24f409371a49d1c6dbbce5d923eb794d3caccc043999cf6cc76943"
+    },
+    {
+      "path": "docs/frontier-builder/SOURCES.md",
+      "bytes": 6537,
+      "sha256": "f7efe137cd5d640d0b79ae6f63e341210755bd409970462523aab2a4946694a2"
+    },
+    {
+      "path": "docs/frontier-builder/bugfix-check.md",
+      "bytes": 4149,
+      "sha256": "d96c31be76b4bd3f17d0ad9e75cfd447af16b61e4b3a2b7f817c34fec14b2e55"
+    },
+    {
+      "path": "docs/frontier-builder/github-sync-2026-11-02.md",
+      "bytes": 1678,
+      "sha256": "95048d2d0478a2b5326aebe6a4b6d605a365e64406897ec5553815bb5b3f0413"
+    },
+    {
+      "path": "docs/frontier-builder/github-sync-2026-11-02.task.json",
+      "bytes": 4031,
+      "sha256": "f37c2925b051a489b3960bcdc5f216a469dbb3c7dd1a140f288db099f8fa6b10"
+    },
+    {
+      "path": "docs/project-structure.md",
+      "bytes": 2187,
+      "sha256": "26348a19f2348bef198b6d58332bdd3a7953c35d3fd407968e97fada6ae6468b"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "bytes": 253,
+      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+    },
+    {
+      "path": "frontend/.vscode/extensions.json",
+      "bytes": 39,
+      "sha256": "70d56b550e796e3ea92922763ae03037a1a94596fda9d737982c75f6a20e88dd"
+    },
+    {
+      "path": "frontend/README.md",
+      "bytes": 387,
+      "sha256": "f733a06d7be2115d19e7a799acc731c37cdb2db5f0f6cef83cc74a13999dd1a7"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 291,
+      "sha256": "d1f4cb45a477cfa71e5d8b6bf3d7a042c11b82bf94f73964e8b13613a0ec9d02"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 99105,
+      "sha256": "f08eb44f616a1c044c162c8b4303cb25aaca73aeff7a6390a11e52366daa46fd"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 533,
+      "sha256": "13265dbf05f62bdbcbe6fe85a8d85a31865fd06dd04c1ac90ad4ac2f386340c6"
+    },
+    {
+      "path": "frontend/public/vite.svg",
+      "bytes": 1497,
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "bytes": 4864,
+      "sha256": "32f6c571e627853c0c17b52cd204a1cbedfb1464c348b9ce4ad36e1266d32723"
+    },
+    {
+      "path": "frontend/src/assets/vue.svg",
+      "bytes": 496,
+      "sha256": "5532db34f1c52841881bab8aeca6c3e8d092bd21a689a65f4d8f8cf8041eef9d"
+    },
+    {
+      "path": "frontend/src/main.js",
+      "bytes": 743,
+      "sha256": "7fca2955ce2ba3a09f59ee56f9c49dd67252540d6d8a8c6d8323ea1e86221846"
+    },
+    {
+      "path": "frontend/src/router/index.js",
+      "bytes": 1626,
+      "sha256": "1134db142886fdf2e42b6cf3f1af1b2d9ab90dedc0ee18a78fbeaccba6716e9d"
+    },
+    {
+      "path": "frontend/src/stores/commodityStore.js",
+      "bytes": 65,
+      "sha256": "f2f03b313b8fa773c9887bc451a6269fdeed7cfb6ec1e1602e3a3c30abd4d5cf"
+    },
+    {
+      "path": "frontend/src/stores/counter.js",
+      "bytes": 168,
+      "sha256": "3075768f3696d07f0e3a67226faee836655dbee9308e7e9925d25bb278fd4379"
+    },
+    {
+      "path": "frontend/src/stores/index.js",
+      "bytes": 65,
+      "sha256": "e81a2ff359b73f965364837f6df59c40a6e878e8abdace18698cc01f4aeb0da3"
+    },
+    {
+      "path": "frontend/src/stores/post.js",
+      "bytes": 2161,
+      "sha256": "1f7e8ef73dec314c7515f933567a525638b55977c2e9fff940084f2d1cc8b811"
+    },
+    {
+      "path": "frontend/src/stores/postStore.js",
+      "bytes": 38,
+      "sha256": "cc534bdf432f7b0059bd9a5a633ebe749ee7e95b32ff45ec83fc6f8da15e5138"
+    },
+    {
+      "path": "frontend/src/stores/product.js",
+      "bytes": 2383,
+      "sha256": "f03168678f4e90c8adc26227c9405e7332ef4a6982867b0e70aa22c713d4603b"
+    },
+    {
+      "path": "frontend/src/stores/productStore.js",
+      "bytes": 44,
+      "sha256": "4ce640d48b9005ca81efe7e098b9f41997337482fe6561d98ac647ea06713330"
+    },
+    {
+      "path": "frontend/src/stores/user.js",
+      "bytes": 1893,
+      "sha256": "87d47fb1ab342c895ccca86a47d0bb3b897c53b48b86d6f452d4eb989c309ce2"
+    },
+    {
+      "path": "frontend/src/stores/userStore.js",
+      "bytes": 38,
+      "sha256": "c2b2e65c89872b14e2d43502d933ad36a52d027b73c3c8c895e5431eb97ce8a7"
+    },
+    {
+      "path": "frontend/src/style.css",
+      "bytes": 543,
+      "sha256": "9239b0ab93415419f791f5f43ead365e71f80699366609939d95d6216968b611"
+    },
+    {
+      "path": "frontend/src/utils/axios.js",
+      "bytes": 1669,
+      "sha256": "feb4a72f7cb8f34f436c4607bad05d5e2d298057a5413f35d47f7243a234a94d"
+    },
+    {
+      "path": "frontend/src/views/CreatePost.vue",
+      "bytes": 3107,
+      "sha256": "4259a0841bca4c982a7aa42cfae2bab210a44c80445adbb6b285bc820d677fd2"
+    },
+    {
+      "path": "frontend/src/views/CreateProduct.vue",
+      "bytes": 4744,
+      "sha256": "2cdb161249d31725edf842a66b3464b84100680fad47273ee3a33d1ae216a735"
+    },
+    {
+      "path": "frontend/src/views/Home.vue",
+      "bytes": 6912,
+      "sha256": "14ca4d8112419b21d98d0429c344e68c79ec473d3ace52fbe8e07daf0d92068d"
+    },
+    {
+      "path": "frontend/src/views/Login.vue",
+      "bytes": 3541,
+      "sha256": "e62ba4fdb22584d8d04f11cdc10ec0641d1b508770abba670ff6af8afbedb8d3"
+    },
+    {
+      "path": "frontend/src/views/PostDetail.vue",
+      "bytes": 7792,
+      "sha256": "01633c55473d8106344b08ef6e9208f02e09af51d4c1f1d3a1f97cace8c609f4"
+    },
+    {
+      "path": "frontend/src/views/ProductDetail.vue",
+      "bytes": 12580,
+      "sha256": "9366dc15fe6f3d9eff129c6bb81c9f650e917915f848730a563e5b34e11bc931"
+    },
+    {
+      "path": "frontend/src/views/Profile.vue",
+      "bytes": 9650,
+      "sha256": "5a3906a5d6ac816e493dc458d95c8157ab8646f8945cbf6f1954c7c84a7550f2"
+    },
+    {
+      "path": "frontend/src/views/Register.vue",
+      "bytes": 4626,
+      "sha256": "ebfe4a9350b93395843d4c364c260e8f6c03da5f68b4f8a1176a6825895428e7"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "bytes": 362,
+      "sha256": "34c05ed1fc914ac493ecd39984867239e3ca86467c5cd22e7aa9dc7690127380"
+    }
+  ]
+}
