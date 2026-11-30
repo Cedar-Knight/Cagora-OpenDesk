@@ -2,6 +2,8 @@
 
 校园社区项目：Vue 前端 + Spring Boot 后端。
 
+OpenDesk 学生协作 prototype 使用 Vue、Cloudflare Workers 和 D1。[OpenDesk 启动与部署说明](docs/api/opendesk.md)包含演示流程和接口。
+
 ## 目录
 
 ```text
