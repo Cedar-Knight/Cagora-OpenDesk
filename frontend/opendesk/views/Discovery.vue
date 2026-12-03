@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ArrowDown, Plus, Search } from '@element-plus/icons-vue'
 import { request, subjects, statuses } from '../api'
 import { useSession } from '../session'
+import DiscoveryCard from '../components/DiscoveryCard.vue'
 import DeskCard from '../components/DeskCard.vue'
 import OpeningHero from '../components/OpeningHero.vue'
 
@@ -142,7 +143,7 @@ onMounted(() => load())
       <el-button v-if="hasFilters" @click="clearFilters">重置筛选</el-button>
       <RouterLink v-else class="text-link" :to="mine ? '/' : '/new'">{{ mine ? '发现协作' : '发布需求' }}</RouterLink>
     </div>
-    <div v-else class="desk-list"><DeskCard v-for="desk in visible" :key="desk.id" :desk="desk" /></div>
+    <div v-else class="desk-list"><component :is="mine ? DeskCard : DiscoveryCard" v-for="desk in visible" :key="desk.id" :desk="desk" /></div>
     <nav v-if="!mine && (hasNext || page > 1)" class="pagination" aria-label="结果分页">
       <el-button :disabled="loading || page === 1" @click="move(-1)">上一页</el-button>
       <span>第 {{ page }} 页</span>
