@@ -9,6 +9,8 @@ import 'element-plus/es/components/select/style/css'
 import 'element-plus/es/components/dialog/style/css'
 import './style.css'
 import './opening.css'
+import './seed.css'
+import Profile from './views/Profile.vue'
 import App from './App.vue'
 import { useSession } from './session'
 import Discovery from './views/Discovery.vue'
@@ -25,6 +27,7 @@ const router = createRouter({
   },
   routes: [
     { path: '/', name: 'discover', component: Discovery },
+    { path: '/profile', name: 'profile', component: Profile, meta: { auth: true } },
     { path: '/mine', name: 'mine', component: Discovery, meta: { auth: true } },
     { path: '/new', name: 'new', component: Publish, meta: { auth: true } },
     { path: '/desks/:id', name: 'desk', component: Desk },

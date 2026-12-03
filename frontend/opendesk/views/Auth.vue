@@ -15,7 +15,7 @@ const error = ref('')
 const signup = ref(false)
 const redirect = computed(() => {
   const path = route.query.redirect
-  return typeof path === 'string' && /^\/(?:mine|new|desks\/[\w-]+)(?:\?.*)?$/.test(path) ? path : '/'
+  return typeof path === 'string' && /^\/(?:profile|mine|new|desks\/[\w-]+)(?:\?.*)?$/.test(path) ? path : '/'
 })
 
 onMounted(async () => {
