@@ -1,0 +1,17 @@
+.opening-hero { text-align: center; padding-block: clamp(24px,4vw,64px); }
+.opening-badge, .opening-arc span { display:inline-block; border-radius:999px; padding:8px 16px; background:var(--pale); color:var(--accent); font-size:14px; font-weight:500; }
+.opening-hero h1 { font-size:clamp(26px,7vw,88px); letter-spacing:-.035em; line-height:1.15; margin:24px auto 16px; }
+.opening-hero p { color:var(--muted); line-height:1.6; text-wrap:balance; }
+.opening-links { display:flex; justify-content:center; gap:8px; margin:24px auto; flex-wrap:wrap; }
+.opening-arc { position:relative; margin:24px auto; }
+.opening-arc button { position:absolute; padding:0; border:0; background:transparent; border-radius:15px; }
+.reel-art { position:absolute; inset:0; }
+.opening-arc span { position:absolute; bottom:8%; left:50%; transform:translateX(-50%); white-space:nowrap; background:white; }
+.opening-arc button:is(:hover,:focus-visible) span { background:var(--accent); color:white; }
+.opening-footnote { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:12px; }
+@media(max-width:600px) {
+  .opening-arc span { padding:4px; font-size:12px; }
+  .opening-arc button { border-radius:8px; }
+  .opening-footnote { justify-content:center; }
+  .opening-links a,.opening-links button { padding-inline:10px; }
+}

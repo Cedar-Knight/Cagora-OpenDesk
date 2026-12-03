@@ -1,0 +1,22 @@
+{
+  "name": "opendesk-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 migrations apply opendesk-prototype --local",
+    "seed:local": "node scripts/demo-seed.mjs && wrangler d1 execute opendesk-prototype --local --file .wrangler/opendesk-demo/seed.sql --yes",
+    "deploy": "node scripts/deploy.mjs",
+    "check": "wrangler types && tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "better-auth": "1.7.29",
+    "hono": "4.13.23"
+  },
+  "devDependencies": {
+    "kysely": "0.29.9",
+    "typescript": "^5.9.3",
+    "wrangler": "4.169.1"
+  }
+}
