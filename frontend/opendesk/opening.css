@@ -1,17 +1,55 @@
-.opening-hero { text-align: center; padding-block: clamp(24px,4vw,64px); }
-.opening-badge, .opening-arc span { display:inline-block; border-radius:999px; padding:8px 16px; background:var(--pale); color:var(--accent); font-size:14px; font-weight:500; }
-.opening-hero h1 { font-size:clamp(26px,7vw,88px); letter-spacing:-.035em; line-height:1.15; margin:24px auto 16px; }
-.opening-hero p { color:var(--muted); line-height:1.6; text-wrap:balance; }
-.opening-links { display:flex; justify-content:center; gap:8px; margin:24px auto; flex-wrap:wrap; }
-.opening-arc { position:relative; margin:24px auto; }
-.opening-arc button { position:absolute; padding:0; border:0; background:transparent; border-radius:15px; }
-.reel-art { position:absolute; inset:0; }
-.opening-arc span { position:absolute; bottom:8%; left:50%; transform:translateX(-50%); white-space:nowrap; background:white; }
-.opening-arc button:is(:hover,:focus-visible) span { background:var(--accent); color:white; }
-.opening-footnote { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:12px; }
-@media(max-width:600px) {
-  .opening-arc span { padding:4px; font-size:12px; }
-  .opening-arc button { border-radius:8px; }
-  .opening-footnote { justify-content:center; }
-  .opening-links a,.opening-links button { padding-inline:10px; }
+.opening-hero { min-height: min(790px, calc(100svh - 108px)); display: flex; flex-direction: column; justify-content: space-between; padding-top: 10px; }
+.opening-kicker, .opening-footnote { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+.opening-kicker { padding-top: 9px; }
+.opening-word { display: flex; justify-content: center; align-items: center; gap: .11em; font-family: Arial, sans-serif; font-size: clamp(55px, 8.4vw, 134px); font-weight: 800; letter-spacing: -.075em; line-height: .8; padding: 55px 0; }
+.opening-window { position: relative; display: block; width: 3.7em; height: 2.2em; flex: none; border-radius: 999px; overflow: hidden; background: #958670; }
+.opening-window img { width: 3.7em; height: 2.2em; object-fit: cover; object-position: 50% 59%; position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.window-label { position: absolute; bottom: 32px; left: 0; right: 0; text-align: center; color: white; font-size: 9px; letter-spacing: .13em; text-shadow: 0 1px 8px #000; }
+.opening-bottom { display: flex; align-items: flex-end; gap: 40px; padding-bottom: 40px; }
+.opening-description h2 { font-size: clamp(26px, 2.5vw, 38px); font-weight: 550; line-height: 1.45; letter-spacing: -.05em; }
+.opening-description p { font-size: 13px; line-height: 1.9; color: var(--muted); margin-top: 18px; }
+.opening-rule { flex: 1; height: 1px; margin-bottom: 32px; background: #a5a69a; transform-origin: left; }
+.opening-actions { display: grid; gap: 17px; justify-items: center; }
+.opening-actions .primary-button { padding: 17px 27px; min-height: 60px; background: var(--ink); gap: 35px; font-weight: 500; }
+.opening-actions > a { font-size: 12px; color: var(--muted); }
+.opening-footnote { padding: 20px 0; border-top: 1px solid var(--line); font-size: 10px; }
+.opening-footnote a:hover { text-decoration: underline; }
+.is-ready .opening-window { animation: window-open 2.1s cubic-bezier(.4,0,.2,1) both; }
+.is-ready .opening-bottom { animation: footer-enter 1.1s .55s both; }
+.is-ready .opening-rule { animation: rule-enter 1.3s .65s both; }
+.discover-page .how-it-works { justify-content: space-between; padding: 25px 0; margin-top: 0; border-top: 0; }
+.discover-page .discovery-results { padding-top: 55px; margin-top: 0; }
+.results-title { justify-content: space-between; margin-bottom: 30px; }
+.desk-card { border-radius: 4px; padding: 25px; box-shadow: none; }
+.desk-card-main { min-height: 110px; }
+.desk-list { gap: 18px; }
+.brand-mark { border-radius: 2px; }
+.topbar { border-bottom: none; }
+.auth-media { background-size: cover; background-position: center; border-radius: 4px; }
+@keyframes window-open { 0%,14% { width: .012em; clip-path: inset(50% 0); } 30% { width: .16em; clip-path: inset(0); } 58% { width: 2.2em; } 100% { width: 3.7em; clip-path: inset(0); } }
+@keyframes footer-enter { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+@keyframes rule-enter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 720px) {
+  .opening-hero { min-height: auto; padding-top: 0; }
+  .opening-kicker { font-size: 10px; }
+  .opening-kicker > span:last-child { display: none; }
+  .opening-word { flex-direction: column; font-size: clamp(76px, 25vw, 150px); gap: .16em; padding: 36px 0; }
+  .opening-window { width: 3.2em; height: 1.65em; border-radius: 999px; }
+  .opening-window img { width: 3.2em; height: 1.65em; object-position: 50% 59%; }
+  .window-label { bottom: 16px; font-size: 8px; }
+  .opening-bottom { align-items: stretch; flex-direction: column; gap: 25px; padding-bottom: 30px; }
+  .opening-description { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+  .opening-description h2 { font-size: 23px; white-space: nowrap; }
+  .opening-description p { font-size: 10px; margin-top: 0; }
+  .opening-rule { display: none; }
+  .opening-actions { justify-items: stretch; text-align: center; }
+  .opening-actions .primary-button { min-height: 52px; justify-content: space-between; }
+  .opening-footnote { font-size: 9px; letter-spacing: 0; flex-wrap: wrap; gap: 8px; }
+  .discover-page .how-it-works { gap: 8px; font-size: 10px; }
+  .discover-page .discovery-results { padding-top: 30px; }
+  .discover-page .subject-filters { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; }
+  .is-ready .opening-window { animation-name: window-open-mobile; }
+  @keyframes window-open-mobile { 0%,14% { height: .012em; clip-path: inset(0 50%); } 30% { height: .16em; clip-path: inset(0); } 58% { height: 1em; } 100% { height: 1.65em; clip-path: inset(0); } }
 }
+@media (prefers-reduced-motion: reduce) { .is-ready .opening-window, .is-ready .opening-bottom, .is-ready .opening-rule { animation: none; } }
+

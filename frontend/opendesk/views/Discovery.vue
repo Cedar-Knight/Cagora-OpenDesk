@@ -90,7 +90,7 @@ onMounted(() => load())
 
 <template>
   <div class="page" :class="{ 'discover-page': !mine }">
-    <OpeningHero v-if="!mine" @explore="focusResults" @subject="pickSubject" />
+    <OpeningHero v-if="!mine" @explore="focusResults" />
 
     <div v-if="!mine" class="how-it-works" aria-label="协作流程">
       <span><b>01</b> 找到共同目标</span><span><b>02</b> 讨论与分工</span><span><b>03</b> 留下一份成果</span>

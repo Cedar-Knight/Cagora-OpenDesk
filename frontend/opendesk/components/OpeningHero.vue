@@ -1,37 +1,32 @@
 <script setup>
-import { ArrowDown } from '@element-plus/icons-vue'
-import StudyPattern from './StudyPattern.vue'
-import { subjects } from '../api'
-import { reelLayout } from './reelLayout.mjs'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { ArrowDown, TopRight } from '@element-plus/icons-vue'
+import studyPhoto from '../assets/library-jaykumar.jpg'
 
-const layout = reelLayout(subjects.length)
-
-defineEmits(['explore', 'subject'])
+defineEmits(['explore'])
+const ready = ref(false)
+let active = true
+onMounted(async () => {
+  await document.fonts.ready
+  if (active) requestAnimationFrame(() => { ready.value = true })
+})
+onBeforeUnmount(() => { active = false })
 </script>
 
 <template>
-  <header class="opening-hero">
-    <span class="opening-badge">一个目标 · 2–8 位同学</span>
-    <h1>找一个一起学的搭档</h1>
-    <p>找到正在学同一件事的同学，从一道难题，到一份共同完成的作品。</p>
-    <div class="opening-links">
-      <button class="primary-button" @click="$emit('explore')">找到我的同桌 <ArrowDown aria-hidden="true" /></button>
-      <RouterLink class="secondary-button" to="/new">发起学习计划</RouterLink>
+  <header class="opening-hero" :class="{ 'is-ready': ready }">
+    <div class="opening-kicker"><span>给学习，留一个同桌的位置。</span><span>LEARN BETTER, TOGETHER</span></div>
+    <h1 class="opening-word" aria-label="OpenDesk，让学习在这里相遇">
+      <span>OPEN</span>
+      <span class="opening-window"><img :src="studyPhoto" alt="从上方看，同学们围坐图书馆长桌，使用笔记和电脑学习" fetchpriority="high"><span class="window-label" aria-hidden="true">A SPACE TO BEGIN ↗</span></span>
+      <span>DESK</span>
+    </h1>
+    <div class="opening-bottom">
+      <div class="opening-description"><h2>一个人的计划。<br>一群人的进展。</h2><p>找到正在学同一件事的同学，<br>从一道难题，到一份共同完成的作品。</p></div>
+      <span class="opening-rule" aria-hidden="true"></span>
+      <div class="opening-actions"><button class="primary-button" @click="$emit('explore')">找到我的同桌 <ArrowDown aria-hidden="true" /></button><RouterLink to="/new">或者，发起一个学习计划 <TopRight aria-hidden="true" /></RouterLink></div>
     </div>
-    <div class="opening-arc" role="group" aria-label="按学科查看招募" :style="{ aspectRatio: layout.ratio }">
-      <svg width="0" height="0" aria-hidden="true">
-        <defs>
-          <clipPath v-for="(card, i) in layout.cards" :id="'reel-' + i" :key="i" clipPathUnits="objectBoundingBox">
-            <path :d="card.path" />
-          </clipPath>
-        </defs>
-      </svg>
-      <button v-for="(item, i) in subjects" :key="item" :style="layout.cards[i].style"
-        @click="$emit('subject', item)">
-        <div class="reel-art" :style="{ clipPath: 'url(#reel-' + i + ')' }"><StudyPattern :index="i" /></div>
-        <span>{{ item }}</span>
-      </button>
-    </div>
-    <div class="opening-footnote"><span>选择学科，查看正在招募的学习空间</span></div>
+    <div class="opening-footnote"><span>一个目标 · 2–8 位同学 · 一起完成</span><a href="https://unsplash.com/photos/students-studying-together-at-a-long-table-Dg8WzlOE1as" target="_blank" rel="noopener noreferrer">摄影 / Jaykumar Bherwani · Unsplash ↗</a></div>
   </header>
 </template>
+

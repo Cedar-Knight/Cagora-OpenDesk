@@ -1,4 +1,4 @@
-html, body { background: #f5f8ef; }
+html, body { background: #f3f1eb; }
 
 @font-face {
   font-family: "OpenDesk Display";
@@ -12,14 +12,14 @@ html, body { background: #f5f8ef; }
 :root {
   color-scheme: light;
   font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --paper: #f5f8ef;
+  --paper: #f3f1eb;
   --white: #ffffff;
-  --ink: #101410;
-  --muted: #5e5e61;
-  --line: #b6cbb8;
-  --accent: #08482d;
-  --accent-dark: #101410;
-  --pale: #dae7c7;
+  --ink: #23241f;
+  --muted: #6b6a60;
+  --line: #d8d6cc;
+  --accent: #343c28;
+  --accent-dark: #23291c;
+  --pale: #e5e7d8;
   --radius: 16px;
   --shell-width: 1600px;
   --shell-padding: clamp(18px, 4vw, 56px);
@@ -27,7 +27,7 @@ html, body { background: #f5f8ef; }
   --el-color-primary-dark-2: var(--accent-dark);
   --el-color-primary-light-3: #487d63;
   --el-color-primary-light-5: #82a18c;
-  --el-color-primary-light-7: #b6cbb8;
+  --el-color-primary-light-7: #d8d6cc;
   --el-color-primary-light-8: #d2dfcd;
   --el-color-primary-light-9: var(--pale);
   --el-text-color-regular: var(--ink);
@@ -187,7 +187,7 @@ small { color: var(--muted); }
 .banner { margin-bottom: 14px; padding: 11px 15px; background: #fceeed; border-radius: 8px; }
 .auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; max-width: 1040px; }
 .auth-form-panel { padding: clamp(25px, 4vw, 50px); }
-.auth-media { min-height: 410px; border-radius: 22px; position: relative; overflow: hidden; }
+.auth-media { background: url('./assets/study-yen-vu.jpg') center / cover; min-height: 410px; border-radius: 22px; position: relative; overflow: hidden; }
 .auth-submit { width: 100%; }
 
 .room-page { max-width: 1160px; }

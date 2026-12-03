@@ -1,5 +1,5 @@
 <script setup>
-import StudyPattern from '../components/StudyPattern.vue'
+
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useSession } from '../session'
@@ -67,6 +67,6 @@ async function submit() {
       </div>
     </form>
     </section>
-    <div class="auth-media"><StudyPattern :index="5" /></div>
+    <div class="auth-media"></div>
   </div>
 </template>
