@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粒子树</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #09090d; color: #efede8; font: 14px system-ui, sans-serif }
+  body { min-height: 330svh }
+  main { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #1b161d, #08080b 67%) }
+  canvas { display: block; width: 100%; height: 100%; touch-action: pan-y }
+  nav { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 5px; border: 1px solid #ffffff25; border-radius: 32px; padding: 5px; background: #101015e8 }
+  button { white-space: nowrap; color: inherit; font: inherit; border: 0; background: transparent; border-radius: 24px; padding: 10px 17px; cursor: pointer }
+  button[aria-pressed=true]:not(#pause) { background: #eee6d6; color: #181418 }
+  button:focus-visible { outline: 2px solid #a4e9d7; outline-offset: 2px }
+  #pause { border-left: 1px solid #ffffff20 }
+  .hint { position: absolute; bottom: 86px; width: 100%; text-align: center; color: #cabfc9; margin: 0; pointer-events: none }
+</style>
+<main>
+  <canvas role="img" aria-label="彩色线框四面体粒子组成的大脑和树"></canvas>
+  <p class="hint">滚动展开并旋转 · 悬停亮点查看知识链</p>
+  <nav aria-label="粒子动画">
+    <button id="brain" aria-pressed="true">大脑</button>
+    <button id="tree" aria-pressed="false">树</button>
+    <button id="pause" aria-pressed="false">暂停</button>
+  </nav>
+</main>
+<script src="./litsea.js"></script>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const brain = document.querySelector('#brain');
+const tree = document.querySelector('#tree');
+const pause = document.querySelector('#pause');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const palette = ['255,210,89', '246,230,229', '173,126,254', '101,218,195', '159,193,251', '239,167,97',
+  '255,227,159', '253,177,90', '201,137,98', '129,104,169', '97,171,179', '180,224,210', '255,244,213'];
+const channels = palette.map(color => color.split(',').map(Number));
+let seed = 122912;
+function unit() {
+  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+const random = (min, max) => min + unit() * (max - min);
+const mix = (a, b, t) => a + (b - a) * t;
+const angle = () => random(0, Math.PI * 2);
+
+function brainPoint() {
+  const u = angle();
+  const y = random(-1, 1);
+  const horizontal = Math.sqrt(1 - y * y);
+  const x = horizontal * Math.cos(u);
+  const z = horizontal * Math.sin(u);
+  const folds = Math.sin(x * 19 + y * 8 + 2 * Math.sin(z * 9)) * Math.cos(y * 15 - z * 9);
+  const shell = random(.80, 1) + folds * .055;
+  if (unit() < .04) return [random(.18,.35), random(-.80,-.49), random(-.11,.11)];
+  return [x * 1.02 * shell + y * .16, y * .66 * shell + .08, z * .64 * shell];
+}
+
+// The baked 10 m Litsea branches, foliage and paths share the same coordinate system.
+const modelPoint = ([x,y,z]) => [x/590,y/590,z/590];
+const limbs = litsea.branches.map(branch => branch.map(point => [...modelPoint(point),point[3]]));
+const leaves = litsea.leaves.map(modelPoint);
+const treePoints = leaves.slice(0,1720).map(([x,y,z]) =>
+  [x,y,z,true,null,[x,y+random(-.5,.5),z]]);
+for (const branch of limbs.slice(0,74)) {
+  for (let i=1; i<branch.length; i+=2) {
+    const [x,y,z,r] = branch[i];
+    const theta = angle();
+    const nx = Math.cos(theta), nz = Math.sin(theta);
+    treePoints.push([x+nx*r/5900,y,z+nz*r/5900,false,null,[nx,0,nz]]);
+  }
+}
+// Shuffle destinations so that each part of the crown assembles throughout the transition.
+for (let i = treePoints.length - 1; i > 0; i--) {
+  const j = Math.floor(unit() * (i + 1));
+  [treePoints[i], treePoints[j]] = [treePoints[j], treePoints[i]];
+}
+const particles = treePoints.map(to => {
+  const from = brainPoint();
+  const field = Math.sin(from[0] * 10 + from[1] * 15) + Math.cos(from[2] * 12 - from[1] * 8);
+  const color = field > .68 ? 0 : field < -.85 ? 2 : field < -.52 ? 3 : field < -.31 ? 4 : 1;
+  const [nx,ny,nz] = to[5];
+  const sun = -.50*nx + .64*ny + .58*nz;
+  const tone = .54*ny + .30*sun + .24*to[1] - .20*to[0] + random(-.1,.1);
+  const foliage = tone > .76 ? 12 : tone > .46 ? 6 : tone > .21 ? 7 : tone > -.02 ? 11 : tone > -.34 ? 10 : 9;
+  const treeColor = to[3] ? foliage : sun > .78 ? 12 : sun > .29 ? 6 : sun > -.22 ? 7 : 8;
+  const grain = random(.88,1.09);
+  return { from, to, color, treeColor, grain, roll: angle(), size: random(.62, 1.4), delay: random(0,.28), drift: angle(), offsetX: 0, offsetY: 0, velocityX: 0, velocityY: 0, glow: 0, visibility: 0, highlighted: false };
+});
+const dust = Array.from({ length: 80 }, () => ({
+  x: unit(), y: unit(), roll: angle(), size: random(.8,3.5), color: Math.floor(random(0,5))
+}));
+
+let width, height, scale, pixelRatio;
+let progress = 0, targetYaw = 0, trailingYaw = 0;
+const embedded = location.search.includes('hero=1') && window.parent !== window;
+const host = embedded ? window.parent : window;
+if (embedded) {
+  document.body.style.minHeight = '100svh';
+  brain.hidden = tree.hidden = true;
+  document.querySelector('.hint').textContent = '滚动旋转 · 悬停或轻触亮点查看知识链';
+}
+let paused = motion.matches, last = performance.now(), time = 0;
+let yaw = 0, pitch = 0, pointerX = 0, pointerY = 0, hover = 0, pointerInside = false;
+let brushX = 0, brushY = 0;
+let previousX = 0, previousY = 0;
+function setPaused(value) {
+  paused = value;
+  pause.textContent = value ? '继续' : '暂停';
+  pause.setAttribute('aria-pressed', value);
+}
+function goToShape(next) {
+  window.scrollTo({ top: next * (document.documentElement.scrollHeight - innerHeight), behavior: paused ? 'instant' : 'smooth' });
+}
+brain.onclick = () => goToShape(0);
+tree.onclick = () => goToShape(.44);
+function syncScroll() {
+  if (embedded) {
+    const section = frameElement.parentElement;
+    const range = Math.max(1, section.offsetHeight - innerHeight);
+    progress = 1;
+    targetYaw = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / range)) * Math.PI * .86;
+    if (paused) trailingYaw = yaw = targetYaw;
+    return;
+  }
+  const range = document.documentElement.scrollHeight - innerHeight;
+  if (range <= 0) return;
+  const scrollProgress = Math.max(0, Math.min(1, scrollY / range));
+  progress = paused ? Number(scrollProgress > .22) : Math.min(1, scrollProgress / .44);
+  targetYaw = Math.max(0, (scrollProgress - .44) / .56) * Math.PI * .86;
+  if (paused) trailingYaw = yaw = targetYaw;
+  brain.setAttribute('aria-pressed', progress < .5);
+  tree.setAttribute('aria-pressed', progress >= .5);
+}
+host.addEventListener("scroll", syncScroll, { passive: true });
+addEventListener("resize", syncScroll);
+pause.onclick = () => setPaused(!paused);
+motion.addEventListener('change', event => setPaused(event.matches));
+setPaused(paused);
+canvas.onpointermove = event => {
+  if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+  const nextX = event.offsetX / width - .5;
+  const nextY = event.offsetY / height - .5;
+  if (!pointerInside) {
+    previousX = nextX;
+    previousY = nextY;
+  }
+  pointerInside = true;
+  pointerX = nextX;
+  pointerY = nextY;
+};
+canvas.onpointerdown = event => {
+  if (event.pointerType === 'touch') {
+    pointerInside = true;
+    pointerX = event.offsetX / width - .5;
+    pointerY = event.offsetY / height - .5;
+  }
+};
+canvas.onpointerleave = event => {
+  if (event.pointerType === 'touch') return;
+  pointerInside = false;
+  brushX = brushY = 0;
+};
+canvas.onpointercancel = () => { brushX = brushY = 0; pointerInside = false; };
+
+function resize() {
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  pixelRatio = devicePixelRatio * (visualViewport?.scale ?? 1);
+  const renderRatio = Math.min(pixelRatio, Math.sqrt(18000000 / (width * height)));
+  canvas.width = Math.round(width * renderRatio);
+  canvas.height = Math.round(height * renderRatio);
+  ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  scale = Math.min(width * .49, height * .445, Math.max(90,height - 112) * .51);
+}
+addEventListener('resize', resize);
+visualViewport?.addEventListener('resize', resize);
+resize();
+
+const corners = [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]];
+const edges = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+const cornerScale = 1 / Math.sqrt(3);
+function tetrahedron(x, y, size, roll, color, alpha, whiten = 0) {
+  const azimuth = roll * .81 + time * .34;
+  const tilt = .52 + Math.sin(roll * 1.7 + time * .41) * .55;
+  const cy = Math.cos(azimuth), sy = Math.sin(azimuth);
+  const cp = Math.cos(tilt), sp = Math.sin(tilt);
+  const cr = Math.cos(roll), sr = Math.sin(roll);
+  const vertices = corners.map(([a, b, c]) => {
+    const vx = (a * cy + c * sy) * cornerScale;
+    const depth = (-a * sy + c * cy) * cornerScale;
+    const vy = b * cornerScale * cp - depth * sp;
+    const vz = b * cornerScale * sp + depth * cp;
+    const projection = size * 3.8 / (3.8 - vz);
+    return [x + (vx * cr - vy * sr) * projection, y + (vx * sr + vy * cr) * projection, vz];
+  });
+  const rgb = whiten > .01 ? channels[color].map(channel => Math.round(mix(channel, 255, whiten))).join(',') : palette[color];
+  for (const rear of [true, false]) {
+    ctx.beginPath();
+    for (const [a, b] of edges) {
+      const [ax, ay, az] = vertices[a];
+      const [bx, by, bz] = vertices[b];
+      if ((az + bz < 0) !== rear) continue;
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+    }
+    ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha * (rear ? .42 : 1) + ')';
+    ctx.stroke();
+  }
+}
+function draw(step) {
+  ctx.clearRect(0,0,width,height);
+  ctx.lineWidth = .65;
+  for (const speck of dust) {
+    tetrahedron(speck.x * width, (speck.y * height + time * 6) % height, speck.size, speck.roll + time * .1, speck.color, .20);
+  }
+  const cos = Math.cos(yaw), sin = Math.sin(yaw);
+  const cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
+  if (progress > .65) drawTree((progress - .65) / .35);
+  const radius = Math.min(140, scale * .44);
+  const travelX = (pointerX - previousX) * width;
+  const travelY = (pointerY - previousY) * height;
+  const travelSquared = travelX ** 2 + travelY ** 2;
+  const speedScale = 1 / Math.max(step * 60, Math.sqrt(travelSquared) / 16, .001);
+  const follow = 1 - Math.exp(-step * 23);
+  brushX += (travelX * speedScale - brushX) * follow;
+  brushY += (travelY * speedScale - brushY) * follow;
+  previousX = pointerX;
+  previousY = pointerY;
+  const maxOffset = 36;
+  const highlights = [];
+  const points = particles.map(particle => {
+    const raw = Math.max(0, Math.min(1, (progress - particle.delay) / (1 - particle.delay)));
+    const t = raw * raw * (3 - 2 * raw);
+    const scatter = Math.sin(t * Math.PI) * (.63 + particle.delay * 2.8);
+    const sway = particle.drift + scatter * .66;
+    const heightFactor = Math.max(0, particle.to[1] + .71);
+    const breeze = .009 * heightFactor ** 2 * Math.sin(time * .93 - particle.to[0] * 2.4 + particle.to[2]);
+    const x = mix(particle.from[0], particle.to[0] + breeze, t) + Math.cos(sway) * scatter * 1.30;
+    const y = mix(particle.from[1], particle.to[1], t) + Math.sin(sway) * scatter * .94;
+    const z = mix(particle.from[2], particle.to[2], t) + Math.sin(time * 1.5 + particle.drift) * (.012 + scatter * .09);
+    const depth = x * sin + z * cos;
+    return { x: x * cos - z * sin, y: y * cosPitch - depth * sinPitch, z: y * sinPitch + depth * cosPitch, t, particle };
+  }).sort((a,b) => a.z - b.z);
+  for (const { x, y, z, t, particle } of points) {
+    const zoom = 3.7 / (3.7 - z);
+    const front = Math.max(0, Math.min(1, (z + .67) / 1.34));
+    const px = width / 2 + x * scale * zoom;
+    const py = height * .46 - y * scale * zoom;
+    // Sweep the full pointer segment, including the space between rendered frames.
+    const endX = px - (pointerX + .5) * width;
+    const endY = py - (pointerY + .5) * height;
+    const back = Math.min(1, Math.max(0, -(endX * travelX + endY * travelY) / (travelSquared || 1)));
+    const dx = endX + travelX * back;
+    const dy = endY + travelY * back;
+    const falloff = Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+    const influence = (1-t) * falloff * falloff * hover * (.45 + .55 * front);
+    const variation = .74 + particle.delay;
+    // Hold some particles close to the branch while their neighbors fan out.
+    const anchored = particle.delay < .075;
+    const spread = anchored ? 5 : mix(23, 29, t);
+    let spreadX = Math.cos(particle.drift) * spread * influence;
+    let spreadY = Math.sin(particle.drift) * spread * influence;
+    if (particle.to[4] && t > .6) {
+      const [branchX, branchY, branchZ] = particle.to[4];
+      const tangentX = branchX * cos - branchZ * sin;
+      const tangentY = -(branchY * cosPitch - (branchX * sin + branchZ * cos) * sinPitch);
+      const length = Math.max(.001, Math.hypot(tangentX, tangentY));
+      const side = particle.drift < Math.PI ? -1 : 1;
+      const fan = side * spread * (anchored ? falloff ** 2 : falloff) * hover * ((t - .6) / .4);
+      spreadX = -tangentY / length * fan;
+      spreadY = tangentX / length * fan;
+    }
+    const targetX = ((dx * .96 + brushX * 1.9) * influence + spreadX) * variation;
+    const targetY = ((dy * .96 + brushY * 1.9) * influence + spreadY) * variation;
+    const spring = influence > .04 ? 26 : 14;
+    const decay = Math.exp(-spring * step);
+    const gapX = particle.offsetX - targetX;
+    const gapY = particle.offsetY - targetY;
+    const speedX = particle.velocityX + spring * gapX;
+    const speedY = particle.velocityY + spring * gapY;
+    particle.offsetX = targetX + (gapX + speedX * step) * decay;
+    particle.offsetY = targetY + (gapY + speedY * step) * decay;
+    particle.velocityX = (particle.velocityX - spring * speedX * step) * decay;
+    particle.velocityY = (particle.velocityY - spring * speedY * step) * decay;
+    const desiredGlow = anchored ? 0 : Math.min(1, influence * 1.35);
+    const response = desiredGlow > particle.glow ? 28 : 9;
+    particle.glow += (desiredGlow - particle.glow) * (1 - Math.exp(-step * response));
+    const highlight = particle.glow;
+    const depthScale = mix(1, .84 + .28 * front + .12 * particle.to[5][1], t);
+    const size = (1 - t * .6) * particle.size * zoom * Math.max(1.1, scale / 127) * (.55 + .60 * front) * 2.2464 * depthScale;
+    const color = t > .58 + particle.delay ? particle.treeColor : particle.color;
+    const offsetScale = maxOffset / Math.max(maxOffset, Math.hypot(particle.offsetX, particle.offsetY));
+    const offsetX = particle.offsetX * offsetScale;
+    const offsetY = particle.offsetY * offsetScale;
+    const screenX = px + offsetX, screenY = py + offsetY;
+    const roll = particle.roll + time * .11 + offsetX * .025;
+    const [normalX, normalY, normalZ] = particle.to[5];
+    const light = Math.max(0, -normalX * .50 + normalY * .64 + normalZ * .58);
+    const rim = Math.max(0, normalY * .86 - normalX * .42);
+    const litSurface = (.50 + .59 * light + .38 * rim ** 2) * particle.grain;
+    const opacity = Math.min(1, (.13 + front * .74 + t * .16) * mix(1, litSurface, t));
+    const stroke = .59 + front * .39 + t * .10;
+    const baseOpacity = opacity * (1 - t * (.61 + .24 * chainStrength)) * (1 - falloff * hover * .34);
+    if (highlight > .12 || particle.visibility > .003) {
+      const radius = size * (1 + highlight * 1.35);
+      highlights.push({ x: screenX, y: screenY, radius, size, stroke, roll, color, highlight, opacity, baseOpacity, particle, priority: highlight + particle.delay * .7 + (particle.highlighted ? .30 : 0) });
+    } else {
+      ctx.lineWidth = stroke;
+      tetrahedron(screenX, screenY, size, roll, color, baseOpacity);
+      particle.highlighted = false;
+      particle.visibility = 0;
+    }
+  }
+  const drawn = [];
+  highlights.sort((a, b) => b.priority - a.priority);
+  for (const point of highlights) {
+    const { x, y, radius, roll, color, highlight, opacity, particle } = point;
+    // Leave a gap between the outlines of foreground triangles.
+    const overlaps = drawn.some(other => Math.hypot(x - other.x, y - other.y) < radius + other.radius + 3);
+    particle.highlighted = highlight > .14 && !overlaps;
+    if (particle.highlighted) drawn.push(point);
+    const targetVisibility = particle.highlighted ? Math.min(1, (highlight - .14) * 2.65) : 0;
+    const rate = targetVisibility > particle.visibility ? 25 : 12;
+    particle.visibility += (targetVisibility - particle.visibility) * (1 - Math.exp(-step * rate));
+    const strength = Math.min(1, particle.visibility * 1.06);
+    ctx.lineWidth = point.stroke + strength * .22;
+    const whiten = Math.min(1, highlight / .68) * strength;
+    tetrahedron(x, y, mix(point.size, radius, strength), roll, color, mix(point.baseOpacity, Math.min(1, opacity + highlight * .39), strength), whiten);
+  }
+}
+const foliageLayers = Array.from({length:5}, () => []);
+for (const leaf of leaves) {
+  const value = leaf[1] - leaf[0]*.25 + random(-.27,.27);
+  const layer = value < .05 ? 0 : value < .22 ? 1 : value < .45 ? 2 : value < .66 ? 3 : 4;
+  foliageLayers[layer].push(leaf);
+}
+function drawTree(fade) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  const dim = fade * (1 - .56 * chainStrength);
+  for (const branch of limbs) {
+    let [ax,ay] = project(branch[0]);
+    for (let i=1; i<branch.length; i++) {
+      const [x,y,depth] = project(branch[i]);
+      const radius = branch[i-1][3];
+      ctx.strokeStyle = radius > 32 ? '#e2ac75' : '#e9c098';
+      ctx.globalAlpha = dim * (.26 + depth*.23);
+      ctx.lineWidth = Math.max(.48, radius * scale/3050);
+      ctx.beginPath();
+      ctx.moveTo(ax,ay);
+      ctx.lineTo(x,y);
+      ctx.stroke();
+      ax=x;
+      ay=y;
+    }
+  }
+  const colors = [9,10,11,7,6];
+  for (const [layer,cloud] of foliageLayers.entries()) {
+    ctx.fillStyle = 'rgb('+palette[colors[layer]]+')';
+    ctx.beginPath();
+    for (const point of cloud) {
+      const [x,y,depth] = project(point);
+      const size = Math.max(.75,scale*.0044) * (1 + depth*.65);
+      ctx.rect(x,y,size,size);
+    }
+    ctx.globalAlpha = dim * (.27 + layer*.043);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// Equal spacing keeps the light moving steadily across branch junctions.
+const routes = litsea.routes.map((line,index) => {
+  const path = [];
+  let offset = 0;
+  for (let i=1; i<line.length; i++) {
+    const a = line[i-1], b = line[i];
+    const length = Math.hypot(...b.map((v,k) => v-a[k]));
+    while (offset < length) {
+      path.push(modelPoint(a.map((v,k) => mix(v,b[k],offset/length))));
+      offset += 3;
+    }
+    offset -= length;
+  }
+  path.push(modelPoint(line.at(-1)));
+  return {path,light:0,reveal:0,color:[6,11,4,7,6,11,2,4,11,6][index]};
+});
+let selected = null;
+let cosYaw, sinYaw, tilt, upright;
+let chainStrength = 0;
+function project([x,y,z]) {
+  const depth = x*sinYaw + z*cosYaw;
+  const cameraZ = y*tilt + depth*upright;
+  const zoom = scale*3.7/(3.7-cameraZ);
+  return [width/2+(x*cosYaw-z*sinYaw)*zoom,height*.46-(y*upright-depth*tilt)*zoom,cameraZ];
+}
+function drawChains(delta) {
+  const fade = Math.max(0,(progress-.91)/.09);
+  if (!fade) {
+    selected = null;
+    chainStrength = 0;
+    canvas.style.cursor = 'default';
+    for (const route of routes) route.light = route.reveal = 0;
+    return;
+  }
+  let nearest = 24;
+  const moving = Math.abs(targetYaw-yaw) > .004;
+  if (!pointerInside || !moving) selected = null;
+  for (const route of routes) {
+    route.screen = route.path.map(project);
+    const [x,y] = route.screen.at(-1);
+    const gap = Math.hypot(x-(pointerX+.5)*width,y-(pointerY+.5)*height);
+    if (pointerInside && !moving && gap < nearest) {
+      nearest = gap;
+      selected = route;
+    }
+  }
+  canvas.style.cursor = selected ? 'pointer' : 'default';
+  chainStrength = 0;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const route of routes) {
+    const active = selected === route;
+    route.light += (Number(active)-route.light)*(paused ? 1 : 1-Math.exp(-delta/(active?120:240)));
+    if (active) route.reveal = paused ? 1 : Math.min(1,route.reveal + delta/620);
+    else if (route.light < .01) route.reveal = 0;
+    const light = route.light;
+    chainStrength = Math.max(chainStrength,light);
+    const points = route.screen;
+    ctx.strokeStyle = ctx.fillStyle = 'rgb('+palette[route.color]+')';
+    ctx.globalAlpha = fade*(.036+.17*light);
+    ctx.lineWidth = .75+light*.4;
+    ctx.beginPath();
+    for (const [x,y] of points) ctx.lineTo(x,y);
+    ctx.stroke();
+    if (light>.01) {
+      ctx.globalAlpha = fade*light;
+      for (let i=0;i<points.length-1;i+=3) {
+        const t = (i+time*23)%(points.length-1);
+        if (t < (1-route.reveal)*(points.length-1)) continue;
+        const j = Math.floor(t);
+        const [x,y] = points[j].map((v,k)=>mix(v,points[j+1][k],t-j));
+        ctx.beginPath();
+        ctx.arc(x,y,i%21===0?1.9:.9,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    const [x,y] = points.at(-1);
+    const halo = ctx.createRadialGradient(x,y,0,x,y,18+light*10);
+    halo.addColorStop(0,'rgba('+palette[route.color]+',.65)');
+    halo.addColorStop(1,'rgba('+palette[route.color]+',0)');
+    ctx.globalAlpha = fade*(.7+.3*light);
+    ctx.fillStyle = halo;
+    ctx.fillRect(x-30,y-30,60,60);
+    ctx.fillStyle = '#fff6de';
+    ctx.beginPath();
+    ctx.arc(x,y,2.6+light*2,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+syncScroll();
+function tick(now) {
+  if (pixelRatio !== devicePixelRatio * (visualViewport?.scale ?? 1)) resize();
+  const delta = Math.min(now - last, 50);
+  last = now;
+  if (!paused) {
+    time += delta / 1000;
+    const ease = 1 - Math.exp(-delta / 195);
+    trailingYaw += (targetYaw - trailingYaw) * (1 - Math.exp(-delta / 105));
+    yaw += (trailingYaw + (1-progress) * Math.sin(time * .51) * .23 - yaw) * ease;
+    pitch += ((pointerInside ? pointerY * .08 : 0) - pitch) * ease;
+    hover += ((pointerInside ? 1 : 0) - hover) * (1 - Math.exp(-delta / 42));
+  } else {
+    hover = 0;
+  }
+  cosYaw = Math.cos(yaw);
+  sinYaw = Math.sin(yaw);
+  upright = Math.cos(pitch);
+  tilt = Math.sin(pitch);
+  draw(delta / 1000);
+  drawChains(delta);
+  requestAnimationFrame(tick);
+}
+if (new URLSearchParams(location.search).get('shape') === 'tree') {
+  window.scrollTo({top: .44*(document.documentElement.scrollHeight-innerHeight), behavior:"instant"});
+  progress = 1;
+  brain.setAttribute('aria-pressed', false);
+  tree.setAttribute('aria-pressed', true);
+}
+requestAnimationFrame(tick);
+</script>
+</html>
