@@ -34,4 +34,3 @@ onBeforeUnmount(() => { active = false })
     <div class="opening-footnote"><span>一个目标 · 2–8 位同学 · 一起完成</span><a href="https://unsplash.com/photos/students-studying-together-at-a-long-table-Dg8WzlOE1as" target="_blank" rel="noopener noreferrer">摄影 / Jaykumar Bherwani · Unsplash ↗</a></div>
   </header>
 </template>
-
