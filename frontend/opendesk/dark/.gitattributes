@@ -1,0 +1,5 @@
+# Preserve the exact line endings used by the two offline previews.
+index.html -text
+public/** -text
+*.png binary
+*.woff2 binary

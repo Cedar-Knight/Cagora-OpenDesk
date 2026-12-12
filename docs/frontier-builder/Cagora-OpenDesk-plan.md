@@ -41,3 +41,5 @@ markmap:
 - Plan readiness requires user review; this task checks Markdown source only.
 
 Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Cagora-OpenDesk, source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.
+
+- 2026-12-12 · Dark HiFi and Landing → [Vue preview and evidence](../../frontend/opendesk/dark/README.md). Build and local Chrome checks passed. Desktop review ready. Library excluded. Learning unassessed. Map source checked only.

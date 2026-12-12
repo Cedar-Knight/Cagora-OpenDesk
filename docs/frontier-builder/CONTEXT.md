@@ -139,3 +139,10 @@ Still not retrieved: original OpenDesk portfolio/design files, cloud code output
 Task `20261102-github-sync`: current Cagora code and OpenDesk context prepared as one private repository. [Publication evidence](github-sync-2026-11-02.md) records exclusions, checks and shared-source hashes. O0 integration is not completed by uploading this snapshot.
 
 Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Cagora-OpenDesk, source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.
+
+## 2026-12-12 · OpenDesk Dark
+- Changed — added a separate Vue entry in frontend/opendesk/dark using the dark desktop frames and the phone-book landing. Original app and deployment unchanged.
+- Evidence — [implementation and checks](../../frontend/opendesk/dark/README.md). Production build and Chrome check.cjs passed locally. At 1440 px, feed width 448, expanded x 524, collapsed x 496. Mobile width and reduced motion checked at 390 px. Static preview archive in D:/Resources/Design/OpenDesk-Dark-Preview.zip.
+- What I can now do — review the landing through search, community, profile and editor in one local preview.
+- Still dependent on AI — AI delivery, learning not assessed. Authentication, matching and data use local examples. Library excluded.
+- Next task — review dark desktop fidelity. No backend migration or production release authorized.
