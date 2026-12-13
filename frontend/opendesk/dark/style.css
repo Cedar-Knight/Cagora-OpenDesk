@@ -66,7 +66,7 @@ h2{font:600 14px/20px Serif4,Georgia,serif;margin:8px 0 0}
 .words p{margin-top:14px;white-space:pre-line}
 .photos{margin-top:14px;gap:3px;overflow:hidden}
 .photos.strip{overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;overscroll-behavior-inline:contain}
-.strip button{scroll-snap-align:start}
+.photos.strip button{flex:1 1 0;min-width:0;scroll-snap-align:start}
 .photos button:focus-visible{outline-offset:-2px}
 .photos button{flex:none;overflow:hidden;border-radius:4px;cursor:zoom-in}
 .photos img{width:300px;height:auto;max-width:100%;max-height:200px;object-fit:cover;transition:transform .32s var(--ease)}
@@ -75,7 +75,7 @@ h2{font:600 14px/20px Serif4,Georgia,serif;margin:8px 0 0}
 .photos button:has(.photo5){width:100%;aspect-ratio:3/2}
 .photos .photo5{width:100%;height:100%;max-height:none}
 .photos:not(.strip) button{flex:0 1 auto}
-.strip img{width:152px;height:210px;max-height:none}
+.strip img{width:100%;height:clamp(126px,39vw,210px);max-height:none;object-fit:cover}
 .votes{gap:32px;margin:12px 0 0 -8px}
 .votes button{min-height:33px;width:32px;font:12px/14px Noto;color:var(--muted);display:grid;justify-items:center;gap:3px}
 .votes img{width:16px;height:16px}

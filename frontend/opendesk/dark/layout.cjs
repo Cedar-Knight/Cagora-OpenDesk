@@ -32,6 +32,9 @@ async function verify(browser,[width,height]){
       await document.fonts.ready
       await Promise.all([...document.images].map(img=>img.decode()))
       const issues=[]
+      for(const strip of document.querySelectorAll('.photos.strip')){
+        if(strip.scrollWidth>strip.clientWidth+1)issues.push('clipped photo strip')
+      }
       if(document.documentElement.scrollWidth>innerWidth)issues.push('page scrolls horizontally')
       const exempt='nav,.photos.strip,.trace,.sheet.crop,dialog:not([open])'
       for(const el of document.querySelectorAll('button,input:not([type=hidden]),textarea,a,.editor,aside,.pop,.heat,.sheet,.by,.bookdemo,#six')){
