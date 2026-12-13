@@ -140,6 +140,65 @@ Task `20261102-github-sync`: current Cagora code and OpenDesk context prepared a
 
 Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Cagora-OpenDesk, source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.
 
+## Current planning direction — 2026-11-30
+
+The user requested a plan for tonight's prototype construction, selected the OpenDesk student collaboration flow, and explicitly chose all-Cloudflare deployment with Vue + Workers + D1. This supersedes stack reuse as the default for the new prototype: retain the existing Java/MySQL implementation and reuse the Vue foundation and behavior contracts, while implementing the new OpenDesk backend under `backend/worker/`.
+
+The proposed flow is publish a learning need → join → discuss and complete tasks → record the outcome. UI may borrow mature product structures and must be easy to replace. Detailed defaults, architecture, schema, deployment sequence, time boxes and acceptance are in [the prototype plan](prototype-plan-2026-11-30.md); node state remains in [the project Markmap](Cagora-OpenDesk-plan.md).
+
+This turn changed planning documents only. Current source and official deployment documentation were inspected; no runtime tests, cloud resources, deployment or feature implementation were performed. User choices of product and stack are confirmed; remaining detailed rules are proposals. Shared-source hashes match the consumed 2026-11-02 values. Markmap verification is source-only. Delivery mode applies; prior F0 learning status and stopped exercises remain unchanged. Next Ready task, after the evening build instruction: validate a minimal Worker/D1/auth slice and cloud access.
+
+The user's follow-up requests reuse of mature implementations at the architectural level and a simple prototype with fewer defensive operations. Prefer reusable templates/components/auth/deployment examples and direct implementation; complex global idempotency and recovery drills are deferred, while essential authentication, authorization and persistence checks remain. Model recommendation: GPT-6.2-Sol with High effort, escalating to Astra/High for persistent cross-layer problems; no actual model change was performed.
+
+## Prototype implementation — 2026-11-30
+
+The user activated implementation. OpenDesk now runs locally from `frontend/opendesk/` and `backend/worker/`. Backend and D1 migrations, complete browser collaboration, key permission checks and local restart persistence were verified. Cloudflare packaging preflight passed. Wrangler returned `loggedIn: false`, so the remote deployment and its follow-up checks remain pending. See the [build record](opendesk-build-2026-11-30.md) and [runbook](../api/opendesk.md). Delivery status is local verified, remote pending. Learning remains `not_assessed`.
+
+The user is away from the machine and cannot take action. Cloudflare Quick Tunnel now exposes a verified temporary HTTPS demo from an isolated local D1. External smoke and post-restart persistence passed. Cloudflare-hosted Workers and D1 remain pending account authorization. The build record contains the temporary link and scope.
+
+On 2026-12-01 the original tunnel had expired. The local Worker and replacement Quick Tunnel were started using the retained data. The [restoration checks](opendesk-build-2026-11-30.md) document the current link, external asset and health results, and three-account readback. Wrangler still reports no account authorization for hosted Workers and D1.
+
+Later on 2026-12-01 the user returned and Cloudflare login succeeded. The hosted OpenDesk D1 is created and seeded, and both migrations were verified remotely. The Worker deployments endpoint denied the first upload attempt with HTTP 403. The runbook now includes the specific Wrangler script scope, and the existing D1 will be reused after authorization is updated.
+
+The user completed the updated OAuth flow. Cloudflare confirmed the production Worker deployment with the hosted D1 binding. The [deployment record](opendesk-build-2026-11-30.md) contains the production URL, version, and validation status. This machine's connection to the production hostname was reset during TLS, so the production checks also use Cloudflare-originated requests.
+
+Cloud-originated smoke verified the production HTTPS application. Redeployment reached 100% traffic on version `44145f71-4904-4ec2-aa8e-f2983751100a`, and the same completed collaboration and member permissions survived on hosted D1. Browser coverage uses the matching temporary HTTPS build. Prototype delivery verified, O1 pilot remains planned, and learning remains `not_assessed`.
+
+## UI/UX redesign — 2026-12-01
+
+The new discovery, account, publish and workspace UI is live on version `e1402ba8-a9df-492d-bff5-4fd663e91503`. Discover now leads with interactive subject cards and defaults to recruiting spaces. The shared Worker and D1 support the same workflow. The [redesign evidence](opendesk-build-2026-11-30.md#2026-12-01-uiux-改版) covers local desktop and mobile workflow tests and cloud-originated checks of the deployed assets and database. Next Ready step is the O1 pilot scope decision. Independent learning remains `not_assessed`.
+
+The computer still received connection resets on the production hostname. A new [HTTPS test entry](../api/opendesk.md) serves the same build with isolated synthetic D1 data and registration disabled. Chrome verified the home page, sign-in with a Secure cookie and authenticated navigation. The HTTPS API smoke passed publishing, joining, discussion, tasks and completion. Test access depends on the local preview and tunnel processes.
+
+## MotionSites / Figma refinement — 2026-12-01
+
+The user requested a reference-led UI/UX refinement using MotionSites, Figma skills and ego lite. The local Vue implementation now uses Reelmark's mint palette, centered headline and subject-card composition, remaining-seat summaries, publish guidance and workspace stages. Editable desktop/mobile discovery, publish and workspace designs are saved in Figma. Local build, browser interactions, responsive checks and the existing API smoke passed. Pinterest requests were reset, so no Pinterest assets were obtained; existing project imagery was reused. This refinement is local and has not replaced the production deployment. See [design decisions, sources and evidence](opendesk-design-2026-12-01.md). Learning remains `not_assessed`; next Ready step is visual review/release choice, with O1 pilot scope still pending.
+
+## Penpot mobile prototype — 2026-12-02
+
+The existing Penpot file contains four mobile boards. The home-start flow and 14 click bindings were saved and read back. The discovery, recruitment detail and publish exports were visually checked. Four publish backgrounds were moved behind their text and controls. The user confirmed in Ego Lite that the home, discovery, recruitment detail and publish routes all opened the expected boards in presentation mode. See the [prototype record and exports](opendesk-redo-research.md#penpot-手机原型交接--2026-12-02).
+
+## OpenDesk 2026-12-03
+
+[Local UI and evidence](evidence/desk1203/README.md). AI delivery, not_assessed. Production unchanged.
+
+## OpenDesk seeded version · 2026-12-03
+
+[Restoration, version tags and verification](evidence/seeded/README.md). AI delivery, not_assessed. Local only.
+
+## 2026-12-04 · OpenDesk
+
+User confirmed knowledge-based social Q&A and posts, retiring recruitment and collaboration. [Penpot pages and references](opendesk-knowledge-pages.md). Design reset only. Legacy code unchanged.
+
+[OpenDesk PRD v0.1](../product/opendesk-prd.md) · 2026-12-04. Hidden central matching, personal knowledge and paid permissions direction confirmed. Entitlements pending.
+
+## 2026-12-07 · Desktop HiFi
+- Changed — frontend/hifi/index.html, offline prototype excluding Library.
+- Evidence — preview.png, Chrome 1280/1440/1920 grid, nested replies, Ask hit and miss, local publish.
+- What I can now do — review with sample data.
+- Still dependent on AI — delivery only, learning unassessed.
+- Next task — visual review.
+
 ## 2026-12-12 · OpenDesk Dark
 - Changed — added a separate Vue entry in frontend/opendesk/dark using the dark desktop frames and the phone-book landing. Original app and deployment unchanged.
 - Evidence — [implementation and checks](../../frontend/opendesk/dark/README.md). Production build and Chrome check.cjs passed locally. At 1440 px, feed width 448, expanded x 524, collapsed x 496. Mobile width and reduced motion checked at 390 px. Static preview archive in D:/Resources/Design/OpenDesk-Dark-Preview.zip.
@@ -160,3 +219,17 @@ Source publication for `20261102-github-sync` verified on 2026-11-02: https://gi
 - What I can now do — compare both source versions and rebuild either local preview. Dependencies, archives, local testing data and generated builds remain outside the commits.
 - Still dependent on AI — delivery only. Independent Git skills remain unassessed. The tags and branch are local, with no remote push or deployment.
 - Next task — review the polished preview and keep subsequent changes scoped to the dark entry.
+
+## 2026-12-13 · Dark interaction feedback
+- Changed — filled vote icons, directional response and moving navigation highlight. Updated the Dark v2 Figma section with two additional voting states.
+- Evidence — Chrome build, 120 layout checks, interaction and smoke suites passed. Confirmed vote persistence, reduced motion and five navigation positions. Read back six Figma vote paths and 20 navigation links.
+- What I can now do — test voting and navigation in the browser and compare the prototype.
+- Still dependent on AI — delivery only. Figma playback and learner mastery unassessed.
+- Next task — visual review of the updated feedback.
+
+## 2026-12-13 · Library canvas
+- Changed — English first for HiFi and website. Dark Library uses one infinite canvas concept with four static states.
+- Evidence — [Figma](https://www.figma.com/design/aErD8uUnNJoAZPn4nxCvjG?node-id=376-954) frames 376:954–957. Reviewed exports and corrected sidebar selection and close spacing.
+- What I can now do — compare overview, subject focus, reading and expanded example.
+- Still dependent on AI — design delivery only. Learning unassessed. No runtime pan or zoom. Website unchanged.
+- Next task — review canvas and reading pane.
