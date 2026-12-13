@@ -146,3 +146,17 @@ Source publication for `20261102-github-sync` verified on 2026-11-02: https://gi
 - What I can now do — review the landing through search, community, profile and editor in one local preview.
 - Still dependent on AI — AI delivery, learning not assessed. Authentication, matching and data use local examples. Library excluded.
 - Next task — review dark desktop fidelity. No backend migration or production release authorized.
+
+## 2026-12-12 · OpenDesk Dark interaction review
+- Changed — kept the separate dark entry. Restored native landing scroll, linked tree topics, distinguished answers from posts, corrected quote counts, and added per-visit scroll restoration, image navigation and rich draft recovery.
+- Evidence — [Build and Chrome checks](../../frontend/opendesk/dark/README.md#browser-checks). Verified 120 views at eight sizes. Delaying images in the development preview exposed a 248 px layout shift. After the fix all 14 feed items kept their heights across six widths. The 52 files in D:/Resources/Design/OpenDesk-Dark-Polished.zip matched the build byte for byte. Both interaction suites passed after extraction. The earlier ZIP is preserved.
+- What I can now do — review search, source discussions, nested replies and saved drafts offline. The previous storage format passed an isolated compatibility test.
+- Still dependent on AI — AI delivery. Learning unassessed. Browser emulation covers mobile layouts. Sample matching, login and data remain local. Library is excluded.
+- Next task — ready for user review of the dark preview. Production entry points and backend are unchanged.
+
+## 2026-12-12 · OpenDesk Dark version history
+- Changed — used the existing repository and created the local branch `codex/opendesk-dark`. Annotated tags `opendesk-dark-v1` and `opendesk-dark-v2` identify the saved initial sources and the polished preview. The previous branch stays at `d50cb83`.
+- Evidence — [Version and comparison commands](../../frontend/opendesk/dark/README.md#git-history). Built both snapshots from their Git indexes. All 45 initial and 52 polished files matched the respective ZIP contents byte for byte. Both Chrome smoke checks and the polished interaction suite passed. A transition timing failure in the layout test was resolved by waiting for the departing search panel. Two consecutive runs passed all 120 views.
+- What I can now do — compare both source versions and rebuild either local preview. Dependencies, archives, local testing data and generated builds remain outside the commits.
+- Still dependent on AI — delivery only. Independent Git skills remain unassessed. The tags and branch are local, with no remote push or deployment.
+- Next task — review the polished preview and keep subsequent changes scoped to the dark entry.

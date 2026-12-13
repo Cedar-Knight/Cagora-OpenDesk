@@ -1,5 +1,5 @@
 # Preserve the exact line endings used by the two offline previews.
-index.html -text
-public/** -text
+index.html -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+public/** -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 *.png binary
 *.woff2 binary

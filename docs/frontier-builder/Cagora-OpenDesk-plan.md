@@ -43,3 +43,5 @@ markmap:
 Source publication for `20261102-github-sync` verified on 2026-11-02: https://github.com/Cedar-Knight/Cagora-OpenDesk, source snapshot `21ffa69198ba948fa728d1098e245a0ed952407c`. Final closeout records are committed separately; existing engineering and learning tasks retain their prior status.
 
 - 2026-12-12 · Dark HiFi and Landing → [Vue preview and evidence](../../frontend/opendesk/dark/README.md). Build and local Chrome checks passed. Desktop review ready. Library excluded. Learning unassessed. Map source checked only.
+- 2026-12-12 · Dark interaction review → [Checks and handoff](CONTEXT.md#2026-12-12--opendesk-dark-interaction-review). Native scrolling, distinct search destinations, reply history, gallery and draft restoration verified in Chrome. All 120 layout checks passed. Offline preview ready for user review. Learning unassessed. Map source checked only.
+- 2026-12-12 · Dark Git history → [Version comparison](../../frontend/opendesk/dark/README.md#git-history). Both local versions reproduced their original builds. User review ready on `codex/opendesk-dark`. Learning unassessed. Map source checked only.

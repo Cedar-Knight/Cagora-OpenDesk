@@ -3,7 +3,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core')
 const {pathToFileURL}=require('node:url')
 const path=require('node:path')
 const assert=require('node:assert/strict')
-const base=pathToFileURL(path.join(__dirname,'dist','landing.html')).href
+const base=process.env.DARK_BASE_URL||pathToFileURL(path.join(__dirname,'dist','landing.html')).href
 async function verify(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
@@ -39,7 +39,7 @@ async function verify(){
     await click('[aria-label="Upvote"]')
     await wait('[aria-label="Upvote"][aria-pressed="true"]')
     await click('.photos button')
-    await click('.lightbox')
+    await click('.lightbox .close')
     await click('.bell');await click('.alerts button');await wait('.origin')
     await click('.responses + article .content');await wait('article.detail:has-text("elevation")')
     await click('.origin')
@@ -78,5 +78,6 @@ async function verify(){
   }finally{await browser.close()}
 }
 verify().catch(e=>{console.error(e);process.exitCode=1})
+
 
 
