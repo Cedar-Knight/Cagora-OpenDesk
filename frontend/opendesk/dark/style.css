@@ -146,7 +146,9 @@ pre{white-space:pre-wrap}
 .crop.more{height:min(48dvh,440px,calc(100dvh - 376px))}
 .crop:not(.more):after{content:"";position:absolute;inset:auto 0 0;height:80px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .show{position:sticky;float:right;bottom:3px;right:8px;z-index:2;font-size:12px;padding:6px 9px;color:#dddbe5;background:var(--bg);border-radius:5px}
-.handle{display:grid;place-items:center;width:100%;height:18px;color:var(--muted)}.handle:hover{color:var(--accent)}
+.drawer{display:flex;flex:1;min-height:0;flex-direction:column;background:var(--bg)}
+.handle{display:grid;place-items:center;width:144px;height:34px;align-self:center;color:var(--muted)}.handle:hover{color:var(--accent)}
+.handle svg{width:16px;height:10px}
 .view:has(.crop){height:calc(100dvh - 56px);display:flex;flex-direction:column;min-height:0}
 .crop,.handle{flex-shrink:0}
 .handle+.editor{flex:1;min-height:0;margin:0}
@@ -189,6 +191,14 @@ header{padding:0 6px}.brand{margin:0;gap:0}.brand img{width:26px}.bell{margin-ri
 @media(prefers-reduced-motion:no-preference){
   .sheet{view-transition-name:reading}
   .editor{view-transition-name:composer}
+  .drawer{view-transition-name:reply-drawer}
+  .drawer .editor{view-transition-name:none}
+  .view:has(.drawer){animation:none}
+  ::view-transition-group(reply-drawer){z-index:2}
+  ::view-transition-new(reply-drawer){animation:pull-up .34s cubic-bezier(.2,.76,.24,1) both}
+  ::view-transition-old(reply-drawer){animation:pull-down .28s cubic-bezier(.4,0,.8,.3) both}
+  @keyframes pull-up{from{transform:translateY(100%)}to{transform:none}}
+  @keyframes pull-down{from{transform:none}to{transform:translateY(100%)}}
   ::view-transition-group(reading){animation-duration:.26s;animation-timing-function:var(--ease)}
   ::view-transition-new(composer){animation:rise .25s var(--ease) both}
   ::view-transition-old(composer){animation:rise .15s ease-in reverse both}
@@ -267,7 +277,7 @@ header{padding:0 6px}.brand{margin:0;gap:0}.brand img{width:26px}.bell{margin-ri
   .editor footer{padding-bottom:env(safe-area-inset-bottom)}
   .crop,.crop.more{height:clamp(100px,27dvh,225px)}
   .crop.more{height:min(46dvh,calc(100dvh - 328px))}
-  .handle{height:26px}
+  .handle{height:34px}
   .toast{min-width:0;width:max-content;max-width:calc(100% - 24px)}
   .feed .words p,.samples .words p{font-size:14px}
   .feed h2,.samples h2{font-size:15px;line-height:21px}

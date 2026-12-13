@@ -281,10 +281,12 @@ function logOut(){
             <Post v-for="p in responses" :key="p.id" :post="p" :vote="state.votes[p.id]" v-on="actions"/>
           </template>
         </div>
-        <button v-if="writing&&current" class="handle" aria-label="Close editor" @click="closePage">
-          <svg viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="m4 1 6 2 6-2M4 4l6 2 6-2M4 7l6 2 6-2"/></svg>
-        </button>
-        <Editor v-if="writing" :reply="!!current" :initial="current?'':arg" @publish="publish"/>
+        <div v-if="writing" :class="{drawer:current}">
+          <button v-if="current" class="handle" aria-label="Close editor" @click="closePage">
+            <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 1l6 2 6-2M2 4l6 2 6-2M2 7l6 2 6-2"/></svg>
+          </button>
+          <Editor :reply="!!current" :initial="current?'':arg" @publish="publish"/>
+        </div>
       </template>
       <button v-else @click="navigate('home')">Back to Explore</button>
     </div>
