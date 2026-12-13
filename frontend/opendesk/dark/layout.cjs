@@ -77,6 +77,8 @@ async function verify(browser,[width,height]){
         // Vue keeps the previous popover mounted during its exit transition.
         await page.waitForSelector('.history',{state:'detached'})
         await inspect('account')
+        await page.keyboard.press('Escape')
+        await page.waitForSelector('.user',{state:'detached'})
       }
     }
     assert.deepEqual(errors,[])

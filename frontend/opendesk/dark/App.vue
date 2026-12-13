@@ -1,5 +1,5 @@
 <script setup>
-import {computed,ref,nextTick,watch,onMounted,onBeforeUnmount} from 'vue'
+import {computed,ref,nextTick,watch,watchPostEffect,onMounted,onBeforeUnmount} from 'vue'
 import Ask from './Ask.vue'
 import Post from './Post.vue'
 import Editor from './Editor.vue'
@@ -56,6 +56,14 @@ const responses=computed(()=>current.value?.children.map(id=>posts.value[id])||[
 const quotes=computed(()=>current.value?.quotes?.map(id=>posts.value[id])||[])
 const activity=['viewed','asked','liked']
 const nav=[['home',13],['library',14],['profile',15],['viewed',16],['asked',18],['liked',17]]
+const sidebar=ref()
+const selectedNav=computed(()=>page.value==='search'?'home':page.value)
+watchPostEffect(()=>{
+  const el=sidebar.value
+  if(!el)return
+  const current=el.querySelector('[data-page="'+CSS.escape(selectedNav.value)+'"]')
+  if(current)el.style.setProperty('--selection-y',current.offsetTop+'px')
+})
 const authorPosts=computed(()=>Object.values(posts.value).filter(p=>p.author===profileId.value))
 const inFeed=computed(()=>Object.hasOwn(lists.value,page.value)||page.value==='search')
 const gated=computed(()=>!state.signed&&(activity.includes(page.value)||writing.value||page.value==='profile'&&profileId.value===2))
@@ -209,9 +217,9 @@ function logOut(){
   </header>
   <template v-if="!auth">
     <Transition name="fade"><div class="shade" v-if="expanded" @click="toggleMenu"></div></Transition>
-    <nav :inert="!expanded" aria-label="Main">
+    <nav ref="sidebar" :inert="!expanded" aria-label="Main">
       <button v-for="[name,i] in nav" :key="name" :disabled="name==='library'" :title="name==='library'?'Library is not available in this preview':undefined"
-        :class="{active:page===name||name==='home'&&page==='search'}" :aria-current="page===name?'page':undefined"
+        :data-page="name" :class="{active:selectedNav===name}" :aria-current="selectedNav===name?'page':undefined"
         @click="(name==='home'||allow())&&navigate(name)">
         <img :src="'./art/'+i+'.svg'" alt="">{{name}}
       </button>

@@ -251,13 +251,35 @@ async function previousPreview(page,el){
   await page.reload()
   await link.waitFor()
 }
+async function feedback(page,el){
+  await page.goto(url('home'))
+  const up=el('.up'),down=el('.down')
+  const filled=button=>button.locator('svg').evaluate(svg=>getComputedStyle(svg).fill)
+  await up.click()
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.up svg')).fill==='rgb(255, 255, 255)')
+  await down.click()
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.down svg')).fill==='rgb(255, 255, 255)')
+  assert.equal(await up.getAttribute('aria-pressed'),'false')
+  await page.reload()
+  assert.equal(await filled(down),'rgb(255, 255, 255)')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await down.click()
+  assert.equal(await filled(down),'rgba(0, 0, 0, 0)')
+  for(const name of ['liked','profile','viewed','asked','home']){
+    await el('nav [data-page="'+name+'"]').click()
+    await page.waitForFunction(name=>{
+      const nav=document.querySelector('nav'),button=nav.querySelector('[aria-current="page"]')
+      return button?.dataset.page===name&&new DOMMatrix(getComputedStyle(nav,'::before').transform).m42===button.offsetTop
+    },name)
+  }
+}
 ;(async()=>{
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const small={viewport:{width:320,height:568},hasTouch:true,isMobile:true,reducedMotion:'reduce'}
     const results=await Promise.allSettled([session(browser,{},landing),session(browser,{},search),
       session(browser,{},editor),session(browser,{},photosAndScroll)])
-    results.push(...await Promise.allSettled([session(browser,small,phone),session(browser,{},suggestions),
+    results.push(...await Promise.allSettled([session(browser,small,phone),session(browser,{},suggestions),session(browser,{},feedback),
       session(browser,{reducedMotion:'reduce'},previousPreview)]))
     const failures=results.filter(r=>r.status==='rejected')
     for(const fail of failures) console.error(fail.reason)
