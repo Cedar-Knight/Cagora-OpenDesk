@@ -1,68 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07070a">
-  <title>OpenDesk — The phone book question</title>
+  <meta name="theme-color" content="#101014">
+  <title>OpenDesk — Grow your own knowledge tree</title>
   <link rel="stylesheet" href="./landing.css">
+  <script defer src="./landing-posts.js"></script>
   <script defer src="./art/tree-data.js"></script>
   <script defer src="./tree.js"></script>
   <script defer src="./landing.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="#home"><img src="./art/23.svg" alt="">OpenDesk</a>
-  <form class="askbar" role="search">
-    <input name="q" type="text" aria-label="Search knowledge" placeholder="Ask..." autocomplete="off" enterkeyhint="search"
-      role="combobox" aria-expanded="false" aria-controls="examples" aria-autocomplete="list" required>
-    <button type="button" class="clear" aria-label="Clear question" hidden>×</button>
-    <button aria-label="Search"><img src="./art/21.svg" alt=""></button>
-    <div id="examples" role="listbox" aria-label="Example questions" hidden></div>
-  </form>
-  <button class="mobileAsk" aria-label="Ask a question" aria-expanded="false">Ask</button>
-  <a class="explore" href="./index.html#/home">Explore</a>
-</header>
-<main>
-<section id="home"><div class="copy">
-<a class="source" target="_blank" rel="noopener" href="https://cs50.harvard.edu/x/2025/weeks/0/">CS50 &nbsp; / &nbsp; Lecture 0 &nbsp; ↗</a>
-<h1>Why did a Harvard<br>professor rip a<br>phone book in half?</h1>
-<div class="choices">
-        <button class="primary" type="button" id="find"><img src="./art/21.svg" alt="">Search answers</button>
-        <a class="sub" href="./index.html#/post/5"><span class="authors" aria-hidden="true"><img src="./art/2.png" alt=""><img src="./art/40.png" alt=""></span>Read discussion <span aria-hidden="true">→</span></a>
+  <div class="sky" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+  <header><img src="./art/23.svg" alt=""><span>OpenDesk</span></header>
+  <main>
+    <section id="home" class="shown" aria-labelledby="intro">
+      <div class="copy">
+        <h1 id="intro">Grow your own<br><em>knowledge tree.</em></h1>
+        <p>Ask the OpenDesk community a question. Save the answers that help you, and watch your tree grow.</p>
       </div>
-    </div>
-    <div class="tree" role="group" aria-label="Explore connected topics">
-      <canvas aria-hidden="true"></canvas>
-      <a class="canopy" href="./index.html#/post/5" aria-label="Open the CS50 discussion"></a>
-    </div>
-    <a class="continue" href="#thread">How it works <span aria-hidden="true"></span></a>
-  </section>
-<section id="thread">
-<article><a class="by" href="./index.html#/post/5"><img class="portrait" alt="" src="./art/2.png">Alex Zhou <span>asked about CS50</span></a>
-<h2><a href="./index.html#/post/5">How does he know the name he wants isn’t in the half he threw away?</a></h2>
-<div class="answer"><a class="by" href="./index.html#/post/26"><img class="portrait" alt="" src="./art/40.png">Maya Chen <span>replied</span></a>
-<p>Say you’re looking for Rivera. You open the book in the middle and see Miller.</p><p>R comes after M. <mark>Every name on the left is out.</mark> Check the middle of the remaining names and repeat.</p>
-<a id="save" href="#saved" aria-label="See how Alex saved the answer"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 16V2H14V16L8 12Z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span>Alex saved this answer <span aria-hidden="true">↓</span></span></a></div></article>
-<figure class="bookdemo" aria-label="An alphabetical phone book opens at Miller. The first four names fall away, leaving Miller through Young.">
-<div class="paper"><div class="leaf"><div class="bookhead">A – E<span>12</span></div><div class="line Adams"><b>Adams</b><i></i><span>•••  218</span></div><div class="line Baker"><b>Baker</b><i></i><span>•••  546</span></div><div class="line Chen"><b>Chen</b><i></i><span>•••  291</span></div><div class="line Evans"><b>Evans</b><i></i><span>•••  830</span></div></div><div class="leaf"><div class="bookhead">M – Y<span>13</span></div><div class="line Miller"><b>Miller</b><i></i><span>•••  478</span></div><div class="line Patel"><b>Patel</b><i></i><span>•••  319</span></div><div class="line Rivera"><b>Rivera</b><i></i><span>•••  641</span></div><div class="line Young"><b>Young</b><i></i><span>•••  894</span></div></div></div><figcaption>Binary search <span>Keep halving the list.</span></figcaption></figure>
-</section>
-<section id="saved"><div class="copy"><div class="intro">Maya’s notifications · Example</div><h2>Your answer<br>made it to class.</h2><p>Alex added your reply to his knowledge tree.</p>
-<div id="entry">
-<blockquote>“I tried your explanation with my class. We used lockers instead of a phone book.”</blockquote><span class="credit">Ms. Patel · Computer science teacher</span></div>
-<a class="sub" href="#stars">See the classroom example <span aria-hidden="true">↓</span></a></div>
-<div class="tree" role="group" aria-label="Knowledge tree after saving the answer"><canvas aria-hidden="true"></canvas></div></section>
-<section id="stars"><div class="copy"><div class="intro">Ms. Patel’s classroom</div>
-<h2>Eight lockers. One key.</h2>
-<p class="setup">Can you find it in three yes-or-no questions?</p>
-<div id="six" role="img" aria-live="polite" aria-label="Lockers one to eight. Narrow the search to five through eight, then five or six, then six."><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
-<div class="steps" role="group" aria-label="Review each step of the search">
-    <button>Is it in 5–8? <b>Yes.</b></button>
-    <button>Is it in 7–8? <b>No.</b></button>
-    <button>Is it in 6? <b>Yes.</b></button>
-  </div>
-<div class="endlinks"><button id="replay">Replay</button><a href="#thread">Back to the discussion ↑</a><a href="./index.html#/home">Explore →</a></div>
-</div></section>
-</main><canvas hidden id="sky" aria-hidden="true"></canvas>
+      <div class="art tree" aria-hidden="true"><canvas></canvas></div>
+    </section>
+    <section id="thread" aria-labelledby="ask">
+      <div class="copy">
+        <h2 id="ask">Ask the<br><em>community.</em></h2>
+        <p>See how other people answered similar questions. If yours is still open, post it for the community.</p>
+      </div>
+      <article class="discussion">
+        <div class="question">
+          <div class="author" data-person="asker"><img alt=""><span></span></div>
+          <h3 dir="auto"></h3>
+          <p dir="auto"></p>
+          <div class="photos"></div>
+        </div>
+        <div class="reply">
+          <div class="author" data-person="writer"><img alt=""><span></span></div>
+          <p dir="auto"></p>
+        </div>
+      </article>
+    </section>
+    <section id="saved" aria-labelledby="save">
+      <div class="copy">
+        <h2 id="save">Grow your tree<br><em>as you learn.</em></h2>
+        <p>Save a useful answer to your library. Your tree connects it to related ideas and keeps a link to the original discussion.</p>
+      </div>
+      <div class="art tree" aria-hidden="true">
+        <canvas></canvas><canvas class="growth"></canvas><span class="leaf"></span>
+      </div>
+    </section>
+    <section id="stars" aria-labelledby="share">
+      <div class="copy">
+        <h2 id="share">Your answer can<br><em>help someone else.</em></h2>
+        <p>When a similar question comes up, OpenDesk can share your public answer again. Your name and the original discussion stay with it.</p>
+      </div>
+      <div class="art network">
+        <canvas aria-hidden="true"></canvas>
+        <div class="person" data-person="asker"><img alt=""><span></span><small>Asked</small></div>
+        <div class="person" data-person="writer"><img alt=""><span></span><small>Answered</small></div>
+        <div class="person" data-person="reader"><img alt=""><span></span><small>Found the answer</small></div>
+      </div>
+    </section>
+  </main>
+  <footer aria-hidden="true">
+    <div class="hint"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-5-5 5 5 5-5"/></svg><span>Scroll</span></div>
+    <div class="index"><i></i><i></i><i></i><i></i></div>
+  </footer>
 </body>
 </html>

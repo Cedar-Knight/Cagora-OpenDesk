@@ -20,7 +20,7 @@ post(1,4,'1h','Why do some amethyst tips look darker?', "Is it the crystal’s c
 post(2,6,'3h','How do you average speeds over equal distances?', 'I rode 1 km uphill at 12 km/h and 1 km downhill at 24 km/h. My bike computer showed 16 km/h overall. I expected 18. Pauses and breaks were excluded.',31)
 post(3,2,'3h','How do you find the visual center of a photo?', 'When I compose a shot, I look at the brightest area first.',75,[3])
 post(4,0,'7m','Why does Mount Fuji look like a wave?', "Cover the boat on the right. Mount Fuji’s snowy peak echoes the wave crests. Where would a first-time viewer look?",45,[7])
-post(5,2,'21h','Why did a Harvard professor rip a phone book in half?', 'How does he know the name he wants isn’t in the half he threw away?',18)
+post(5,2,'21h','Can I skip half the numbers when I search a sorted list?', 'I’m looking for 37 in a long list. How do I know which half to keep?',18)
 post(6,8,'12m','Try looking at a painting in grayscale first.', 'Which shapes catch your eye before you see the colors?',11,[46])
 post(7,33,'26m','How do you paint afternoon sunlight on a building using just three colors?', 'I broke a corner building into simple shapes. After a few tries, I saw how shadow angle and length suggest the time of day.',37,[30,31,32])
 post(8,35,'2h','Where would you crop this lavender field?', 'I keep coming back to the diagonal rows. Would you leave the sky in?',27,[36])
@@ -39,7 +39,7 @@ reply(22,21,6,'Yes. The field component along a direction equals the negative ra
 reply(23,0,33,'A flat mountaintop can have a high elevation and nearly zero slope. Height and slope tell you different things.')
 reply(24,0,6,'Change the reference for zero potential and every potential shifts by a constant. The field stays the same.')
 reply(25,0,35,'Along an equipotential line the field can be strong, but it has no component along the line.')
-reply(26,5,40,'Say you’re looking for Rivera. You open the book in the middle and see Miller. R comes after M. Every name on the left is out. Check the middle of the remaining names and repeat.')
+reply(26,5,40,'Suppose the middle number is 29. Every number to its left is at most 29, so 37 can only be on the right. Check the middle of that half next.')
 reply(27,2,2,'The slower leg takes twice as long. Divide 2 km by the total time of 1/8 hour to get 16 km/h.')
 reply(28,7,8,'Look at where the shadow meets the wall. A long shadow with a warm lit face suggests a low sun.')
 reply(29,10,6,'Once the mean and n − 1 values are fixed, the last value has to make the deviations sum to zero.')
@@ -57,7 +57,7 @@ reply(38,6,33,'With the colors removed, the light path still leads me between th
 // The id stays stable across rewordings so existing reactions and replies still work.
 export const answers = [
   [/电势|电场|电荷|\b(?:potential|electric fields?|field lines?|charges?)\b/i,0,'How do field and potential relate?', 'A stronger field means a faster potential drop along its direction. Potential depends on your zero.\n\nA mountain road can be flat up high or steep near sea level. Potential is elevation, and field strength is the steepness of the road.',[20,24,23,25]],
-  [/phone[ -]?book|binary search|harvard|cs50|二分|电话簿|哈佛教授|^algorithms?$|^search$/i,5,'How does binary search work?', 'Names in a phone book are sorted. Compare your target with the middle entry to rule out half the remaining names. Repeat until you find the name or run out of entries.',[26]],
+  [/sorted list|binary search|二分|^algorithms?$|^search$/i,5,'How does binary search work?', 'Compare your target with the middle number in a sorted list. If they differ, discard the half that cannot contain your target. Repeat until you find it or there are no numbers left to check.',[26]],
   [/\b(?:python loops?|loops? in python|loop|loops)\b|^python$|循环/i,13,'When does a search loop stop?', 'Stop when you find the target or run out of candidates. Each unsuccessful comparison must shrink the remaining range, even when only one candidate remains.',[35]],
   [/\b(?:afternoon light|paint(?:ing)?|sunlight|shadows?|three colors)\b|光影|午后阳光/i,7,'How does light suggest the time of day?', 'A low sun makes long shadows. Compare the direction of those shadows with the warmth of the sunlit walls.',[28]],
   [/\bvariance\b|方差/i,10,'Why divide by n − 1?', 'Estimating the mean from the same sample leaves n − 1 independent deviations. Dividing their squared sum by n − 1 gives an unbiased estimate of the population variance for an independent, identically distributed sample with finite variance.',[29]],

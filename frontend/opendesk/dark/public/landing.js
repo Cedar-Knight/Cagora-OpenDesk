@@ -1,130 +1,129 @@
-(() => {
-  const header = document.querySelector('header')
-  const form = header.querySelector('form')
-  const mobile = header.querySelector('.mobileAsk')
-  const input = form.elements.q
-  const clear = form.querySelector('.clear')
-  const list = form.querySelector('#examples')
-  const example = 'Why did a Harvard professor rip a phone book in half?'
-  const questions = [example, 'Why don’t denser field lines always mean higher potential?', 'How do you paint afternoon light and shadow?']
-  const lookup = q => {
-    if(q.trim())location.assign('./index.html#/lookup/'+encodeURIComponent(q.trim()))
-    else input.focus()
+// Only the excerpt and attribution depend on the discussion. The illustration
+// and timeline never inspect a title, subject, or answer text.
+function renderDiscussion({post,reply,reader,label}, {members,descriptions}) {
+  const discussion=document.querySelector('.discussion')
+  const find=selector=>discussion.querySelector(selector)
+  const authors={asker:post.author,writer:reply?.author??post.author,reader}
+  for(const el of document.querySelectorAll('[data-person]')){
+    const id=authors[el.dataset.person]
+    const avatar=el.querySelector('img')
+    const person=members[id]
+    el.querySelector('span').textContent=person?.[0]||'Community member'
+    avatar.onerror=()=>{avatar.hidden=true}
+    avatar.hidden=!person
+    if(person)avatar.src='./art/'+id+'.png'
   }
-  document.getElementById('find').addEventListener('click',()=>lookup(example))
-  let selected=-1
-  function dismiss(){
-    list.hidden=true
-    input.setAttribute('aria-expanded','false')
-    input.removeAttribute('aria-activedescendant')
-    selected=-1
+  const set=(selector,text)=>{
+    const node=find(selector)
+    node.textContent=text||''
+    node.hidden=!text
   }
-  function close(){
-    header.classList.remove('searching')
-    mobile.setAttribute('aria-expanded','false')
-    dismiss()
-  }
-  function suggest(){
-    dismiss()
-    const term=input.value.trim().toLowerCase()
-    clear.hidden=!input.value
-    list.replaceChildren()
-    for(const q of questions){
-      if(!q.toLowerCase().includes(term))continue
-      const option=document.createElement('button')
-      option.type='button'
-      option.id='example-'+list.children.length
-      option.tabIndex=-1
-      option.setAttribute('role','option')
-      const icon=new Image()
-      icon.src='./art/21.svg'
-      icon.alt=''
-      option.append(icon,document.createTextNode(q))
-      option.addEventListener('click',()=>lookup(q))
-      list.append(option)
-    }
-    if(!list.children.length)return
-    list.hidden=false
-    input.setAttribute('aria-expanded','true')
-  }
-  function show(){
-    header.classList.add('searching')
-    mobile.setAttribute('aria-expanded','true')
-    input.focus()
-    input.select()
-    suggest()
-  }
-  mobile.addEventListener('click',()=>header.classList.contains('searching')?close():show())
-  input.addEventListener('focus',suggest)
-  input.addEventListener('click',suggest)
-  input.addEventListener('input',suggest)
-  clear.addEventListener('click',()=>{input.value='';show()})
-  list.addEventListener('mousedown',e=>e.preventDefault())
-  input.addEventListener('keydown',e=>{
-    if(e.isComposing)return
-    if(e.key==='Enter'&&selected!==-1){
-      e.preventDefault()
-      list.children[selected].click()
-    }
-    if(!['ArrowUp','ArrowDown'].includes(e.key))return
-    e.preventDefault()
-    if(list.hidden)suggest()
-    const total=list.children.length
-    if(!total)return
-    const step=e.key==='ArrowDown'?1:-1
-    selected=selected===-1?(step>0?0:total-1):(selected+step+total)%total
-    Array.from(list.children).forEach((el,i)=>el.setAttribute('aria-selected',i===selected))
-    input.setAttribute('aria-activedescendant',list.children[selected].id)
-    list.children[selected].scrollIntoView({block:'nearest'})
-  })
-  form.addEventListener('submit',e=>{e.preventDefault();lookup(input.value)})
-  for(const name of ['focusin','pointerdown'])document.addEventListener(name,e=>{
-    if(!e.target.closest('.askbar,.mobileAsk'))close()
-  })
-  window.addEventListener('pageshow',close)
-  window.addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
-    if(e.key==='Escape'){
-      close()
-      if(mobile.offsetWidth)mobile.focus()
-      else input.blur()
-    }
-    if(e.target.closest('input,textarea,button'))return
-    if(e.key==='/'){e.preventDefault();show()}
-  })
+  set('h3',post.title)
+  set('.question p',post.body)
+  set('.reply p',reply?.body)
+  find('.reply').hidden=!reply
+  find('.photos').replaceChildren(...(post.images||[]).slice(0,3).map(id=>{
+    const photo=new Image()
+    photo.alt=descriptions[id]||''
+    photo.src='./art/'+id+'.png'
+    return photo
+  }))
+  document.querySelector('.leaf').textContent=label||(reply?'Saved answer':'Saved post')
+  document.querySelector('.network [data-person="asker"]').hidden=!reply
+  document.querySelector('.network [data-person="writer"] small').textContent=reply?'Answered':'Posted'
+  document.querySelector('.network [data-person="reader"] small').textContent=reply?'Found it later':'Read it later'
+}
 
-  const stars=document.querySelector('#stars')
-  const steps=Array.from(stars.querySelectorAll('.steps button'))
-  const lockers=Array.from(stars.querySelectorAll('#six i'))
-  const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  const hints=['Eight lockers','Lockers 5 to 8 remain','Lockers 5 and 6 remain','The key is in locker 6']
-  let timers=[]
-  function step(n){
-    const [first,last]=[[1,8],[5,8],[5,6],[6,6]][n]
-    lockers.forEach((item,i)=>{
-      item.classList.toggle('out',i+1<first||i+1>last)
-      item.classList.toggle('found',n===3&&i===5)
-    })
-    steps.forEach((el,i)=>{
-      el.classList.toggle('passed',i<n)
-      el.setAttribute('aria-pressed',i===n-1)
-    })
-    stars.querySelector('#six').setAttribute('aria-label',hints[n])
+function selectDiscussion(data) {
+  const id=new URLSearchParams(location.search).get('post')
+  const post=data.records[id]
+  if(post && post.parent===null) {
+    const reply=Object.values(data.records).find(r=>r.parent===post.id)
+    const reader=[35,6,40].find(id=>id!==post.author&&id!==reply?.author)
+    return {post,reply,reader}
   }
-  function stop(){timers.forEach(clearTimeout);timers=[]}
-  function play(replay){
-    stop()
-    if(motion.matches){step(3);return}
-    step(0)
-    timers=steps.map((_,i)=>setTimeout(()=>step(i+1),(replay?400:1300)+i*1050))
+  return {
+    post:{author:6,title:'What makes an answer helpful?',body:'How do you decide which steps to include?'},
+    reply:{author:2,body:'I start with the part that confused me. My friends often get stuck there too.'},
+    reader:35
   }
-  steps.forEach((el,i)=>el.addEventListener('click',()=>{stop();step(i+1)}))
-  document.querySelector('#replay').addEventListener('click',()=>play(true))
-  function onChapter(){
-    if(stars.classList.contains('shown'))play(false)
-    else stop()
+}
+
+renderDiscussion(selectDiscussion(landingPosts),landingPosts);
+
+(() => {
+  const pages=[...document.querySelectorAll('main > section')]
+  let current=0
+  function show(index) {
+    if(index===current)return
+    document.body.style.setProperty('--shift',index>current?'12px':'-12px')
+    pages[current].classList.remove('shown')
+    current=index
+    pages[current].classList.add('shown')
+    document.body.dataset.page=current
+    illustrations.play()
   }
-  new MutationObserver(onChapter).observe(stars,{attributes:true,attributeFilter:['class']})
-  motion.addEventListener('change',onChapter)
-  onChapter()
+  function sync() {
+    const nearest=pages.reduce((a,b) =>
+      Math.abs(b.getBoundingClientRect().top)<Math.abs(a.getBoundingClientRect().top)?b:a)
+    show(pages.indexOf(nearest))
+  }
+  document.body.dataset.page=current
+  sync()
+  function advance(sign) {
+    const next=Math.min(pages.length-1,Math.max(0,current+sign))
+    if(next===current)return
+    pages[next].scrollIntoView({behavior:'instant'})
+    show(next)
+  }
+  // Native snap can bounce a short swipe back to its origin. Use distance, not
+  // end velocity, and leave pinch zoom and panning a zoomed page to the browser.
+  let startTouch=null
+  const viewport=window.visualViewport
+  function syncZoom(){
+    document.documentElement.style.touchAction=viewport?.scale>1?'auto':'pan-x pinch-zoom'
+  }
+  syncZoom()
+  viewport?.addEventListener('resize',syncZoom)
+  window.addEventListener('touchstart',event=>{
+    startTouch=event.touches.length===1&&!(viewport?.scale>1)?event.touches[0]:null
+  },{passive:true})
+  window.addEventListener('touchcancel',()=>{startTouch=null})
+  window.addEventListener('touchend',event=>{
+    const start=startTouch
+    startTouch=null
+    if(!start||event.touches.length||viewport?.scale>1)return
+    const end=event.changedTouches[0]
+    const dy=start.clientY-end.clientY
+    if(Math.abs(dy)>=44&&Math.abs(dy)>Math.abs(start.clientX-end.clientX))advance(Math.sign(dy))
+  },{passive:true})
+  // A trackpad's trailing deltas belong to the same wheel gesture
+  // even after the short transition has ended.
+  let lastWheel=-Infinity, lastStep=-Infinity, direction=0, distance=0
+  window.addEventListener('wheel', event => {
+    if(event.ctrlKey || Math.abs(event.deltaX)>=Math.abs(event.deltaY))return
+    event.preventDefault()
+    const now=performance.now()
+    const sign=Math.sign(event.deltaY)
+    const reversed=sign!==direction
+    const idle=now-lastWheel>145
+    lastWheel=now
+    if(reversed || idle)distance=0
+    direction=sign
+    if(!reversed && (!idle && distance===Infinity || now-lastStep<240))return
+    distance+=Math.abs(event.deltaY)*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1)
+    if(distance<8)return
+    distance=Infinity
+    lastStep=now
+    advance(sign)
+  },{passive:false})
+  window.addEventListener('scroll',sync,{passive:true})
+  let resizeTimer
+  window.addEventListener('resize',()=>{
+    clearTimeout(resizeTimer)
+    resizeTimer=setTimeout(()=>{
+      pages[current].scrollIntoView({behavior:'instant'})
+      illustrations.resize()
+    },120)
+  })
 })()

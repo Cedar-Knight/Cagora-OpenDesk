@@ -21,6 +21,32 @@ const routes={
   detail:['post/20','.detail[data-post="20"]']
 }
 
+async function verifyThreads(page){
+  const issues=await page.evaluate(()=>{
+    const problems=[]
+    const posts=Object.values(landingPosts.records)
+    const bounds=sel=>document.querySelector(sel).getBoundingClientRect()
+    const check=(post,reply)=>{
+      renderDiscussion({post,reply,reader:35},landingPosts)
+      const thread=bounds('.discussion'),intro=bounds('#thread .copy')
+      const bottom=bounds('footer').top, top=bounds('header').bottom
+      if(thread.bottom>bottom || intro.top<top || thread.top<top || thread.right>innerWidth
+        || (thread.top<intro.bottom && thread.left<intro.right)){
+        problems.push([post.id,thread.top,thread.bottom,top,bottom,intro.bottom])
+      }
+      if(document.querySelector('.discussion h3').textContent!==post.title)problems.push('title '+post.id)
+      if(document.querySelector('.reply p').textContent!==(reply?.body||''))problems.push('reply '+post.id)
+    }
+    for(const post of posts.filter(p=>p.parent===null))check(post,posts.find(p=>p.parent===post.id))
+    const long={id:'long',author:6,title:'Very long '.repeat(30),body:'word'.repeat(240),images:[30,31,32]}
+    check(long,{author:2,body:'A long reply. '.repeat(80)})
+    check({...long,id:'unanswered',images:[]},null)
+    renderDiscussion(selectDiscussion(landingPosts),landingPosts)
+    return problems
+  })
+  assert.deepEqual(issues,[],page.viewportSize().width+' thread layouts '+JSON.stringify(issues))
+}
+
 async function verify(browser,[width,height]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})
   const errors=[]
@@ -37,7 +63,7 @@ async function verify(browser,[width,height]){
       }
       if(document.documentElement.scrollWidth>innerWidth)issues.push('page scrolls horizontally')
       const exempt='nav,.photos.strip,.trace,.sheet.crop,dialog:not([open])'
-      for(const el of document.querySelectorAll('button,input:not([type=hidden]),textarea,a,.editor,aside,.pop,.heat,.sheet,.by,.bookdemo,#six')){
+      for(const el of document.querySelectorAll('button,input:not([type=hidden]),textarea,a,.editor,aside,.pop,.heat,.sheet,.by')){
         if(!el.checkVisibility({opacityProperty:true})||el.closest(exempt))continue
         const r=el.getBoundingClientRect()
         if(!r.width)continue
@@ -47,6 +73,18 @@ async function verify(browser,[width,height]){
           const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)
           if(!el.contains(top)&&!top?.closest('.pop,header'))issues.push('obstructed '+label)
         }
+      }
+      const active=document.querySelector('main section.shown')
+      if(active){
+        const labels=[...document.querySelectorAll('header,footer,.shown h1,.shown h2,.shown p,.shown .author,.shown .person,.shown h3,.shown .tree span')]
+        const bounds=labels.map(el=>el.getBoundingClientRect())
+        bounds.forEach((r,i)=>{
+          const name=labels[i].textContent.slice(0,24)
+          if(r.left< -1||r.right>innerWidth+1||r.top< -1||r.bottom>innerHeight+1)issues.push('outside screen '+name)
+          for(const b of bounds.slice(i+1)){
+            if(Math.min(r.bottom,b.bottom)>Math.max(r.top,b.top)+1&&Math.min(r.right,b.right)>Math.max(r.left,b.left)+1)issues.push('overlap '+name)
+          }
+        })
       }
       const publish=document.querySelector('.editor footer .primary')
       if(publish&&publish.getBoundingClientRect().bottom>innerHeight+1)issues.push('publish below viewport')
@@ -63,6 +101,7 @@ async function verify(browser,[width,height]){
       await page.waitForSelector('#'+name+'.shown')
       if(name==='saved')await page.waitForSelector('#saved .tree.ready')
       await inspect('L'+name)
+      if(name==='thread')await verifyThreads(page)
     }
     for(const [name,[route,target]] of Object.entries(routes)){
       await page.goto(new URL('index.html#/'+route,landing).href)

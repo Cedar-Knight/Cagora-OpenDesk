@@ -15,16 +15,9 @@ async function verify(){
     const click=s=>page.click(s)
     const wait=s=>page.waitForSelector(s)
     await page.goto(base)
-    await click('.choices button')
-    await wait('h2:has-text("binary search")')
-    await click('.responses + article .content')
-    await wait('h2:has-text("Harvard")')
-    assert.match(await page.inputValue('.ask input'),/Harvard/)
-    await page.goBack()
-    await wait('h2:has-text("binary search")')
-    await page.goBack()
-    await wait('.explore')
-    await click('.explore')
+    await wait('#home.shown .tree.ready')
+    assert.equal(await page.locator('main > section').count(),4)
+    await page.goto(new URL('index.html#/home',base).href)
     await wait('.feed')
     await page.evaluate(()=>document.fonts.ready)
     await page.waitForTimeout(300)
@@ -69,7 +62,8 @@ async function verify(){
     await page.emulateMedia({reducedMotion:'reduce'})
     await page.setViewportSize({width:390,height:844})
     await page.goto(base)
-    await click('.explore')
+    await wait('#home.shown .tree.ready')
+    await page.goto(new URL('index.html#/home',base).href)
     await wait('.feed')
     assert.equal(await page.evaluate(()=>document.body.scrollWidth),390)
     assert.equal(await page.locator('.view').evaluate(e=>getComputedStyle(e).animationName),'none')
@@ -78,6 +72,3 @@ async function verify(){
   }finally{await browser.close()}
 }
 verify().catch(e=>{console.error(e);process.exitCode=1})
-
-
-
